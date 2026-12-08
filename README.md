@@ -3,11 +3,10 @@
 Business details, schema markup, meta tags, breadcrumbs, the free-estimate form and the Projects gallery for jimenezscapez.com.
 
 ## Updates
-WordPress checks this repository for a newer tagged version (for example `v1.0.5`). When one exists, Plugins shows **Update now**.
+WordPress checks the `main` branch of this repository. When the `Version:` line in `jimenez-core.php` is higher than the installed version, Plugins shows **Update now**.
 
 ## Releasing
-1. Raise `Version:` in `jimenez-core.php` and `JIMENEZ_CORE_VERSION`.
-2. Commit to `main`, then tag the same number: `git tag v1.0.5 && git push origin v1.0.5`.
-3. Optionally create a GitHub Release from the tag. Its notes show in the WordPress update screen.
+1. Raise `Version:` in `jimenez-core.php` and `JIMENEZ_CORE_VERSION` to the same new number.
+2. Commit and push to `main`. No tag is needed.
 
 Third-party library in `lib/plugin-update-checker`: Plugin Update Checker by Janis Elsts, MIT license.
