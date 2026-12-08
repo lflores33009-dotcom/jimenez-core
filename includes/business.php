@@ -1,0 +1,49 @@
+<?php
+/**
+ * The one source of business facts. Change them here and the schema, form and emails follow.
+ *
+ * @package jimenez-core
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Business facts confirmed by the owner.
+ *
+ * @return array
+ */
+function jimenez_business() {
+	$defaults = array(
+		'name'      => 'Jimenez Scapez',
+		'owner'     => 'Vicente Jimenez',
+		'phone'     => '856-575-8063',
+		'phone_e164'=> '+18565758063',
+		'email'     => 'jimenzlandscape21@gmail.com',
+		'hic'       => '', // NJ Home Improvement Contractor number. Shows in the footer once filled in.
+		'lead_to'   => 'jimenzlandscape21@gmail.com',
+		'locality'  => 'Bridgeton',
+		'region'    => 'NJ',
+		'country'   => 'US',
+		'hours'     => array( 'days' => array( 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday' ), 'opens' => '07:00', 'closes' => '17:00' ),
+		'counties'  => array( 'Cumberland County', 'Salem County', 'Gloucester County', 'Burlington County' ),
+		'towns'     => array( 'Bridgeton', 'Vineland', 'Millville' ),
+		'languages' => array( 'en', 'es' ),
+		'services'  => array(
+			'landscape-design'          => 'Landscape design',
+			'landscaping'               => 'Landscaping and lawn care',
+			'hardscaping'               => 'Hardscaping',
+			'pool-decking'              => 'Pool decking',
+			'outdoor-living'            => 'Outdoor living',
+			'decks'                     => 'Decks',
+			'landscape-lighting'        => 'Landscape lighting',
+			'water-and-fire-features'   => 'Water and fire features',
+			'sod-aeration-overseeding'  => 'Sod, aeration and overseeding',
+			'sprinkler-installation'    => 'Sprinkler installation',
+			'snow-removal'              => 'Snow removal',
+			'christmas-lights'          => 'Christmas lights',
+		),
+	);
+	return apply_filters( 'jimenez_business', $defaults );
+}
