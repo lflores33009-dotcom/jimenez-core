@@ -135,6 +135,12 @@ $jimenez_fill_image = function ( $image ) {
 add_filter( 'wpseo_opengraph_image', $jimenez_fill_image, 20 );
 add_filter( 'wpseo_twitter_image', $jimenez_fill_image, 20 );
 
+add_action( 'wpseo_add_opengraph_images', function ( $images ) {   // Yoast builds og:image from this list; add the default when it is empty.
+	if ( is_object( $images ) && method_exists( $images, 'has_images' ) && method_exists( $images, 'add_image_by_url' ) && ! $images->has_images() ) {
+		$images->add_image_by_url( jimenez_default_share_image() );
+	}
+}, 20 );
+
 add_action( 'wp_head', function () {                              // No SEO plugin: seo.php prints the tags, this swaps in the default image.
 	if ( jimenez_seo_plugin_active() ) {
 		return;
