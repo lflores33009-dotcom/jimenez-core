@@ -60,11 +60,7 @@ add_filter( 'wpseo_exclude_from_sitemap_by_post_ids', function ( $ids ) {
 	return array_values( array_unique( array_merge( (array) $ids, jimenez_noindex_page_ids() ) ) );
 } );
 
-add_filter( 'wpseo_sitemaps_providers', function ( $providers ) {   // Yoast: no author sitemap (author URLs redirect home).
-	return array_values( array_filter( (array) $providers, function ( $p ) {
-		return ! ( $p instanceof WPSEO_Author_Sitemap_Provider );
-	} ) );
-} );
+add_filter( 'wpseo_sitemap_exclude_author', '__return_empty_array' );   // Yoast: no author sitemap (author URLs redirect home).
 
 if ( defined( 'WPSEO_VERSION' ) ) {                              // Yoast is the one sitemap, so Jetpack's copies go.
 	add_filter( 'jetpack_active_modules', function ( $modules ) {
@@ -81,7 +77,7 @@ if ( defined( 'WPSEO_VERSION' ) ) {                              // Yoast is the
  */
 function jimenez_jetpack_sitemap_target( $path ) {
 	$path = '/' . trim( (string) $path, '/' );
-	if ( preg_match( '#^/(sitemap\.xml|news-sitemap\.xml|sitemap-index-\d+\.xml|sitemap-\d+\.xml|image-sitemap-\d+\.xml|video-sitemap-\d+\.xml)$#', $path ) ) {
+	if ( preg_match( '#^/(sitemap\.xml|news-sitemap\.xml|sitemap-index-\d+\.xml|sitemap-\d+\.xml|image-sitemap-\d+\.xml|video-sitemap-\d+\.xml|author-sitemap\d*\.xml)$#', $path ) ) {
 		return '/sitemap_index.xml';
 	}
 	return null;
