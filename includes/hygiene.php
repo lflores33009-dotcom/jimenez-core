@@ -169,3 +169,43 @@ add_action( 'template_redirect', function () {                    // /2026/12/09
 		exit;
 	}
 }, 1 );
+
+/* ---------- 5. Blog page and category pages: title, description, list schema ---------- */
+
+add_filter( 'wpseo_title', function ( $title ) {                  // The posts page came out as "Blog - jimenezscapez" (too short).
+	return is_home() && ! is_front_page() ? 'Blog: Landscaping, Hardscaping and Snow Removal in South Jersey | Jimenez Scapez' : $title;
+}, 20 );
+
+add_filter( 'wpseo_metadesc', function ( $desc ) {
+	if ( $desc ) {
+		return $desc;
+	}
+	if ( is_home() && ! is_front_page() ) {
+		return 'Plain answers on landscaping, hardscaping and snow plowing in Bridgeton and Cumberland County, NJ, from Vicente Jimenez and the Jimenez Scapez crew.';
+	}
+	if ( is_category() ) {
+		$term = get_queried_object();
+		if ( $term && 'snow-removal' === $term->slug ) {
+			return 'Snow plowing and snow removal in Bridgeton and Cumberland County, NJ: what it costs, how contracts work and what to expect from Jimenez Scapez.';
+		}
+		if ( $term && ! empty( $term->name ) ) {
+			return sprintf( 'Posts about %s from Jimenez Scapez, landscaping and hardscaping in Bridgeton, NJ.', $term->name );
+		}
+	}
+	return $desc;
+}, 20 );
+
+add_action( 'wp_head', function () {                              // ItemList schema for the blog list and category lists.
+	if ( ! ( ( is_home() && ! is_front_page() ) || is_category() ) ) {
+		return;
+	}
+	global $wp_query;
+	$items = array();
+	foreach ( (array) $wp_query->posts as $i => $p ) {
+		$items[] = array( '@type' => 'ListItem', 'position' => $i + 1, 'url' => get_permalink( $p ), 'name' => get_the_title( $p ) );
+	}
+	if ( ! $items ) {
+		return;
+	}
+	echo '<script type="application/ld+json">' . wp_json_encode( array( '@context' => 'https://schema.org', '@type' => 'ItemList', 'itemListElement' => $items ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
+}, 30 );
