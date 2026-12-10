@@ -150,3 +150,26 @@ add_action( 'wp_head', function () {                              // No SEO plug
 		printf( '<meta property="og:image" content="%s">' . "\n", esc_url( jimenez_default_share_image() ) );
 	}
 }, 3 );
+
+/* ---------- 4. Old date-style post addresses ---------- */
+
+add_action( 'template_redirect', function () {                    // /2026/12/09/post-name/ -> the post's current address.
+	if ( ! is_404() || empty( $_SERVER['REQUEST_URI'] ) ) {
+		return;
+	}
+	$path = (string) wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+	if ( ! preg_match( '#^/\d{4}/\d{2}/\d{2}/([^/]+)/?$#', $path, $m ) ) {
+		return;
+	}
+	$posts = get_posts( array(
+		'name'           => sanitize_title( $m[1] ),
+		'post_type'      => 'post',
+		'post_status'    => 'publish',
+		'posts_per_page' => 1,
+		'no_found_rows'  => true,
+	) );
+	if ( $posts ) {
+		wp_safe_redirect( get_permalink( $posts[0] ), 301 );
+		exit;
+	}
+}, 1 );
