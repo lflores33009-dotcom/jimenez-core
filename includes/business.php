@@ -21,6 +21,8 @@ function jimenez_business() {
 		'phone'     => '856-575-8063',
 		'phone_e164'=> '+18565758063',
 		'email'     => 'jimenzlandscape21@gmail.com',
+		'profile_url' => '', // Google Business Profile link (the Google Maps page for the business). Adds hasMap to the schema once filled in.
+		'same_as'   => array(), // Other pages that are this business: Facebook, Instagram, Nextdoor, BBB. Adds sameAs to the schema.
 		'hic'       => '', // NJ Home Improvement Contractor number. Shows in the footer once filled in.
 		'lead_to'   => 'jimenzlandscape21@gmail.com',
 		'locality'  => 'Bridgeton',

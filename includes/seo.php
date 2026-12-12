@@ -178,6 +178,13 @@ add_action( 'wp_head', function () {
 			return array( '@type' => 'Offer', 'itemOffered' => array( '@type' => 'Service', 'name' => $name ) );
 		}, $b['services'] ) ),
 	);
+	$same_as = array_values( array_filter( array_merge( array( $b['profile_url'] ), (array) $b['same_as'] ) ) );
+	if ( $same_as ) {
+		$business['sameAs'] = $same_as;
+	}
+	if ( $b['profile_url'] ) {
+		$business['hasMap'] = $b['profile_url'];
+	}
 	if ( $logo ) {
 		$business['logo']  = $logo;
 		$business['image'] = $logo;
