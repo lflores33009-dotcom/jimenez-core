@@ -7,6 +7,9 @@
  * - Pennsville landscape design had Pittsgrove's search title and description; Pittsgrove's read "We walks".
  * - Sprinkler installation has real content but was still marked "do not index".
  *
+ * 1.1.0
+ * - The Spanish page is created at /es/ as a draft, if there is no page there yet.
+ *
  * @package jimenez-core
  */
 
@@ -14,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'JIMENEZ_REPAIRS_LEVEL', '1.0.9' );
+define( 'JIMENEZ_REPAIRS_LEVEL', '1.1.0' );
 
 /**
  * Search title and description each page should have, and the text that marks the old wrong value.
@@ -79,6 +82,10 @@ function jimenez_run_repairs( $force = false ) {
 			delete_post_meta( $sprinkler->ID, '_yoast_wpseo_meta-robots-noindex' );
 			$changed[] = 'services/sprinkler-installation: Yoast setting';
 		}
+	}
+
+	if ( jimenez_create_spanish_draft() ) {
+		$changed[] = 'es: Spanish page created as a draft';
 	}
 
 	if ( $changed && class_exists( 'WPSEO_Sitemaps_Cache' ) && method_exists( 'WPSEO_Sitemaps_Cache', 'clear' ) ) {

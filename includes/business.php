@@ -23,6 +23,10 @@ function jimenez_business() {
 		'email'     => 'jimenzlandscape21@gmail.com',
 		'profile_url' => '', // Google Business Profile link (the Google Maps page for the business). Adds hasMap to the schema once filled in.
 		'same_as'   => array(), // Other pages that are this business: Facebook, Instagram, Nextdoor, BBB. Adds sameAs to the schema.
+		'review_url' => '', // Google "write a review" link. Then jimenezscapez.com/review (or /resena) goes straight to it.
+		// Real customer reviews, copied word for word with the customer's OK. Shown under the estimate form.
+		// Example: array( 'text' => 'Vicente rebuilt our patio...', 'name' => 'Maria G.', 'town' => 'Vineland' ).
+		'reviews'   => array(),
 		'hic'       => '', // NJ Home Improvement Contractor number. Shows in the footer once filled in.
 		'lead_to'   => 'jimenzlandscape21@gmail.com',
 		'locality'  => 'Bridgeton',

@@ -48,34 +48,136 @@ function jimenez_lead_fields() {
 		'town'      => 'Town',
 		'service'   => 'Service',
 		'address'   => 'Property address',
-				'message'   => 'What they have in mind',
+		'message'   => 'What they have in mind',
+		'lang'      => 'Language',
+		'page'      => 'Sent from page',
+		'source'    => 'First visit came from',
 	);
 }
 
+/**
+ * Form wording in English or Spanish.
+ *
+ * @param string $lang "en" or "es".
+ * @return array
+ */
+function jimenez_form_text( $lang ) {
+	if ( 'es' === $lang ) {
+		return array(
+			'name'      => 'Su nombre',
+			'phone'     => 'Teléfono',
+			'need'      => '¿Qué necesita?',
+			'choose'    => 'Elija un servicio',
+			'other'     => 'Otra cosa',
+			'town'      => 'Pueblo o ciudad',
+			'more'      => 'Agregar detalles o fotos',
+			'optional'  => '(opcional)',
+			'email'     => 'Correo electrónico',
+			'address'   => 'Dirección de la propiedad',
+			'message'   => '¿Qué tiene en mente?',
+			'photos'    => 'Fotos del jardín',
+			'up_to'     => '(hasta 3)',
+			'button'    => 'Pedir mi presupuesto gratis',
+			'next'      => '<strong>Qué sigue:</strong> Vicente le llama, normalmente el mismo día entre semana, para programar una visita gratis. Usted recibe un presupuesto por escrito. Sin compromiso.',
+			'privacy'   => 'Privacidad',
+			'sent'      => '<strong>Gracias, recibimos su solicitud.</strong> Vicente le llamará, normalmente el mismo día entre semana. ¿Lo necesita antes? Llame al',
+			'failed'    => '<strong>No se pudo enviar.</strong>',
+			'check'     => 'Por favor revise:',
+			'retry'     => 'Por favor intente de nuevo.',
+			'or_call'   => 'O llame al',
+			'review_by' => 'reseña en Google',
+			'reviews'   => 'Ver reseñas en Google',
+			'services'  => array(
+				'landscape-design'         => 'Diseño de paisajismo',
+				'landscaping'              => 'Jardinería y cuidado del césped',
+				'hardscaping'              => 'Patios de adoquín y muros',
+				'pool-decking'             => 'Pisos alrededor de la piscina',
+				'outdoor-living'           => 'Cocinas y espacios exteriores',
+				'decks'                    => 'Decks',
+				'landscape-lighting'       => 'Iluminación exterior',
+				'water-and-fire-features'  => 'Fuentes, fogatas y chimeneas',
+				'sod-aeration-overseeding' => 'Césped nuevo, aireación y resiembra',
+				'sprinkler-installation'   => 'Sistemas de riego',
+				'snow-removal'             => 'Remoción de nieve',
+				'christmas-lights'         => 'Luces de Navidad',
+			),
+			'fields'    => array( 'name' => 'nombre', 'phone' => 'teléfono', 'email' => 'correo electrónico', 'town' => 'pueblo o ciudad', 'service' => 'servicio', 'photos' => 'fotos (JPG, PNG o WebP, 8 MB cada una, máximo 3)' ),
+		);
+	}
+	return array(
+		'name'      => 'Your name',
+		'phone'     => 'Phone',
+		'need'      => 'What do you need?',
+		'choose'    => 'Choose a service',
+		'other'     => 'Something else',
+		'town'      => 'Town',
+		'more'      => 'Add details or photos',
+		'optional'  => '(optional)',
+		'email'     => 'Email',
+		'address'   => 'Property address',
+		'message'   => 'What do you have in mind?',
+		'photos'    => 'Photos of the yard',
+		'up_to'     => '(up to 3)',
+		'button'    => 'Get my free estimate',
+		'next'      => '<strong>What happens next:</strong> Vicente calls you back, usually the same day on weekdays, to set up a free site visit. You get a written quote. No obligation.',
+		'privacy'   => 'Privacy',
+		'sent'      => '<strong>Thanks, we have your request.</strong> Vicente will call you back, usually the same day on weekdays. Need us sooner? Call',
+		'failed'    => '<strong>That didn\'t go through.</strong>',
+		'check'     => 'Please check:',
+		'retry'     => 'Please try again.',
+		'or_call'   => 'Or call',
+		'review_by' => 'Google review',
+		'reviews'   => 'Read our Google reviews',
+		'services'  => array(),
+		'fields'    => array( 'name' => 'name', 'phone' => 'phone', 'email' => 'email', 'town' => 'town', 'service' => 'service', 'photos' => 'photos (JPG, PNG or WebP, 8 MB each, 3 at most)' ),
+	);
+}
+
+/**
+ * Real reviews and the HIC number, shown under the form. Nothing prints until they are filled in.
+ *
+ * @param array  $t    Form wording.
+ * @param string $lang "en" or "es".
+ * @return string
+ */
+function jimenez_form_proof( $t, $lang ) {
+	$b   = jimenez_business();
+	$out = '';
+	if ( ! empty( $b['reviews'] ) ) {
+		$review = $b['reviews'][0];
+		if ( ! empty( $review['text'] ) && ! empty( $review['name'] ) ) {
+			$who  = $review['name'] . ( empty( $review['town'] ) ? '' : ', ' . $review['town'] );
+			$out .= '<figure class="js-review"><blockquote><p>' . esc_html( $review['text'] ) . '</p></blockquote><figcaption>' . esc_html( $who ) . ' &middot; ' . esc_html( $t['review_by'] );
+			if ( ! empty( $b['profile_url'] ) ) {
+				$out .= ' &middot; <a href="' . esc_url( $b['profile_url'] ) . '" target="_blank" rel="noopener">' . esc_html( $t['reviews'] ) . '</a>';
+			}
+			$out .= '</figcaption></figure>';
+		}
+	}
+	if ( ! empty( $b['hic'] ) ) {
+		$out .= '<p class="js-credentials">' . esc_html( ( 'es' === $lang ? 'Asegurados · NJ HIC #' : 'Insured · NJ HIC #' ) . $b['hic'] ) . '</p>';
+	}
+	return $out;
+}
+
 add_shortcode( 'jimenez_estimate_form', function ( $atts ) {
-	$atts     = shortcode_atts( array( 'service' => '' ), $atts );
+	$atts     = shortcode_atts( array( 'service' => '', 'lang' => 'en' ), $atts );
+	$lang     = 'es' === $atts['lang'] ? 'es' : 'en';
+	$t        = jimenez_form_text( $lang );
 	$b        = jimenez_business();
 	$status   = isset( $_GET['estimate'] ) ? sanitize_key( wp_unslash( $_GET['estimate'] ) ) : '';
 	$problems = isset( $_GET['missing'] ) ? array_map( 'sanitize_key', explode( ',', sanitize_text_field( wp_unslash( $_GET['missing'] ) ) ) ) : array();
-	$labels   = jimenez_lead_fields();
+	$call     = sprintf( '<a class="js-call" href="tel:%1$s">%2$s</a>', esc_attr( $b['phone_e164'] ), esc_html( $b['phone'] ) );
 
 	ob_start();
 	if ( 'sent' === $status ) {
-		printf(
-			'<div class="js-form-status" role="status"><strong>Thanks, we have your request.</strong> Vicente will call you back, usually the same day on weekdays. Need us sooner? Call <a class="js-call" href="tel:%1$s">%2$s</a>.</div>',
-			esc_attr( $b['phone_e164'] ),
-			esc_html( $b['phone'] )
-		);
+		echo '<div class="js-form-status" role="status">' . wp_kses_post( $t['sent'] ) . ' ' . $call . '.</div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- $call is escaped above.
 	} elseif ( 'error' === $status ) {
-		$names = array_filter( array_map( function ( $key ) use ( $labels ) {
-			return isset( $labels[ $key ] ) ? strtolower( $labels[ $key ] ) : ( 'photos' === $key ? 'photos (JPG, PNG or WebP, 8 MB each, 3 at most)' : '' );
+		$names = array_filter( array_map( function ( $key ) use ( $t ) {
+			return isset( $t['fields'][ $key ] ) ? $t['fields'][ $key ] : '';
 		}, $problems ) );
-		printf(
-			'<div class="js-form-status is-error" role="alert"><strong>That didn\'t go through.</strong> %1$s Or call <a class="js-call" href="tel:%2$s">%3$s</a>.</div>',
-			$names ? esc_html( 'Please check: ' . implode( ', ', $names ) . '.' ) : 'Please try again.',
-			esc_attr( $b['phone_e164'] ),
-			esc_html( $b['phone'] )
-		);
+		$hint  = $names ? $t['check'] . ' ' . implode( ', ', $names ) . '.' : $t['retry'];
+		echo '<div class="js-form-status is-error" role="alert">' . wp_kses_post( $t['failed'] ) . ' ' . esc_html( $hint ) . ' ' . esc_html( $t['or_call'] ) . ' ' . $call . '.</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
 	}
 	static $instance = 0;
 	$instance++;
@@ -87,38 +189,41 @@ add_shortcode( 'jimenez_estimate_form', function ( $atts ) {
 	};
 	$open_details = array_intersect( $problems, array( 'email', 'photos' ) ) ? ' open' : '';
 	?>
-	<form class="js-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data">
+	<form class="js-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data"<?php echo 'es' === $lang ? ' lang="es"' : ''; ?>>
 		<input type="hidden" name="action" value="jimenez_estimate">
 		<input type="hidden" name="return_to" value="<?php echo esc_url( get_permalink() ); ?>">
 		<input type="hidden" name="started" value="<?php echo esc_attr( time() ); ?>">
+		<input type="hidden" name="lang" value="<?php echo esc_attr( $lang ); ?>">
+		<input type="hidden" name="source" value="">
 		<?php wp_nonce_field( 'jimenez_estimate', 'jimenez_nonce', true, true ); ?>
 		<div class="js-hp" aria-hidden="true"><label for="<?php echo esc_attr( $id( 'website' ) ); ?>">Leave this empty</label><input id="<?php echo esc_attr( $id( 'website' ) ); ?>" type="text" name="website" tabindex="-1" autocomplete="off"></div>
 
-		<div class="js-field"><label for="<?php echo esc_attr( $id( 'name' ) ); ?>">Your name</label><input id="<?php echo esc_attr( $id( 'name' ) ); ?>" name="name" type="text" autocomplete="name" required maxlength="100"<?php echo $bad( 'name' ); ?>></div>
-		<div class="js-field"><label for="<?php echo esc_attr( $id( 'phone' ) ); ?>">Phone</label><input id="<?php echo esc_attr( $id( 'phone' ) ); ?>" name="phone" type="tel" autocomplete="tel" required maxlength="30" inputmode="tel"<?php echo $bad( 'phone' ); ?>></div>
-		<div class="js-field"><label for="<?php echo esc_attr( $id( 'service' ) ); ?>">What do you need?</label>
+		<div class="js-field"><label for="<?php echo esc_attr( $id( 'name' ) ); ?>"><?php echo esc_html( $t['name'] ); ?></label><input id="<?php echo esc_attr( $id( 'name' ) ); ?>" name="name" type="text" autocomplete="name" required maxlength="100"<?php echo $bad( 'name' ); ?>></div>
+		<div class="js-field"><label for="<?php echo esc_attr( $id( 'phone' ) ); ?>"><?php echo esc_html( $t['phone'] ); ?></label><input id="<?php echo esc_attr( $id( 'phone' ) ); ?>" name="phone" type="tel" autocomplete="tel" required maxlength="30" inputmode="tel"<?php echo $bad( 'phone' ); ?>></div>
+		<div class="js-field"><label for="<?php echo esc_attr( $id( 'service' ) ); ?>"><?php echo esc_html( $t['need'] ); ?></label>
 			<select id="<?php echo esc_attr( $id( 'service' ) ); ?>" name="service" required<?php echo $bad( 'service' ); ?>>
-				<option value="">Choose a service</option>
+				<option value=""><?php echo esc_html( $t['choose'] ); ?></option>
 				<?php foreach ( $b['services'] as $slug => $name ) : ?>
-					<option value="<?php echo esc_attr( $slug ); ?>"<?php selected( $atts['service'], $slug ); ?>><?php echo esc_html( $name ); ?></option>
+					<option value="<?php echo esc_attr( $slug ); ?>"<?php selected( $atts['service'], $slug ); ?>><?php echo esc_html( isset( $t['services'][ $slug ] ) ? $t['services'][ $slug ] : $name ); ?></option>
 				<?php endforeach; ?>
-				<option value="other">Something else</option>
+				<option value="other"><?php echo esc_html( $t['other'] ); ?></option>
 			</select>
 		</div>
-		<div class="js-field"><label for="<?php echo esc_attr( $id( 'town' ) ); ?>">Town</label><input id="<?php echo esc_attr( $id( 'town' ) ); ?>" name="town" type="text" autocomplete="address-level2" required maxlength="80"<?php echo $bad( 'town' ); ?>></div>
+		<div class="js-field"><label for="<?php echo esc_attr( $id( 'town' ) ); ?>"><?php echo esc_html( $t['town'] ); ?></label><input id="<?php echo esc_attr( $id( 'town' ) ); ?>" name="town" type="text" autocomplete="address-level2" required maxlength="80"<?php echo $bad( 'town' ); ?>></div>
 
 		<details class="js-more is-wide"<?php echo $open_details; ?>>
-			<summary>Add details or photos <span class="js-optional">(optional)</span></summary>
+			<summary><?php echo esc_html( $t['more'] ); ?> <span class="js-optional"><?php echo esc_html( $t['optional'] ); ?></span></summary>
 			<div class="js-more-fields">
-				<div class="js-field"><label for="<?php echo esc_attr( $id( 'email' ) ); ?>">Email</label><input id="<?php echo esc_attr( $id( 'email' ) ); ?>" name="email" type="email" autocomplete="email" maxlength="120"<?php echo $bad( 'email' ); ?>></div>
-				<div class="js-field"><label for="<?php echo esc_attr( $id( 'address' ) ); ?>">Property address</label><input id="<?php echo esc_attr( $id( 'address' ) ); ?>" name="address" type="text" autocomplete="street-address" maxlength="200"></div>
-				<div class="js-field is-wide"><label for="<?php echo esc_attr( $id( 'message' ) ); ?>">What do you have in mind?</label><textarea id="<?php echo esc_attr( $id( 'message' ) ); ?>" name="message" maxlength="3000" rows="3"></textarea></div>
-				<div class="js-field is-wide"><label for="<?php echo esc_attr( $id( 'photos' ) ); ?>">Photos of the yard <span class="js-optional">(up to 3)</span></label><input id="<?php echo esc_attr( $id( 'photos' ) ); ?>" name="photos[]" type="file" accept="image/jpeg,image/png,image/webp" multiple<?php echo $bad( 'photos' ); ?>></div>
+				<div class="js-field"><label for="<?php echo esc_attr( $id( 'email' ) ); ?>"><?php echo esc_html( $t['email'] ); ?></label><input id="<?php echo esc_attr( $id( 'email' ) ); ?>" name="email" type="email" autocomplete="email" maxlength="120"<?php echo $bad( 'email' ); ?>></div>
+				<div class="js-field"><label for="<?php echo esc_attr( $id( 'address' ) ); ?>"><?php echo esc_html( $t['address'] ); ?></label><input id="<?php echo esc_attr( $id( 'address' ) ); ?>" name="address" type="text" autocomplete="street-address" maxlength="200"></div>
+				<div class="js-field is-wide"><label for="<?php echo esc_attr( $id( 'message' ) ); ?>"><?php echo esc_html( $t['message'] ); ?></label><textarea id="<?php echo esc_attr( $id( 'message' ) ); ?>" name="message" maxlength="3000" rows="3"></textarea></div>
+				<div class="js-field is-wide"><label for="<?php echo esc_attr( $id( 'photos' ) ); ?>"><?php echo esc_html( $t['photos'] ); ?> <span class="js-optional"><?php echo esc_html( $t['up_to'] ); ?></span></label><input id="<?php echo esc_attr( $id( 'photos' ) ); ?>" name="photos[]" type="file" accept="image/jpeg,image/png,image/webp" multiple<?php echo $bad( 'photos' ); ?>></div>
 			</div>
 		</details>
 
-		<button type="submit">Get my free estimate</button>
-		<p class="js-form-note"><strong>What happens next:</strong> Vicente calls you back, usually the same day on weekdays, to set up a free site visit. You get a written quote. No obligation. <a href="<?php echo esc_url( home_url( '/privacy/' ) ); ?>">Privacy</a></p>
+		<button type="submit"><?php echo esc_html( $t['button'] ); ?></button>
+		<p class="js-form-note"><?php echo wp_kses_post( $t['next'] ); ?> <a href="<?php echo esc_url( home_url( '/privacy/' ) ); ?>"><?php echo esc_html( $t['privacy'] ); ?></a></p>
+		<?php echo jimenez_form_proof( $t, $lang ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside. ?>
 	</form>
 	<?php
 	return ob_get_clean();
@@ -162,6 +267,9 @@ function jimenez_handle_estimate() {
 		'address'   => isset( $_POST['address'] ) ? sanitize_text_field( wp_unslash( $_POST['address'] ) ) : '',
 		'best_time' => isset( $_POST['best_time'] ) ? sanitize_key( wp_unslash( $_POST['best_time'] ) ) : '',
 		'message'   => isset( $_POST['message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['message'] ) ) : '',
+		'lang'      => ( isset( $_POST['lang'] ) && 'es' === $_POST['lang'] ) ? 'Spanish' : '',
+		'page'      => isset( $_POST['return_to'] ) ? (string) wp_parse_url( esc_url_raw( wp_unslash( $_POST['return_to'] ) ), PHP_URL_PATH ) : '',
+		'source'    => isset( $_POST['source'] ) ? substr( sanitize_text_field( wp_unslash( $_POST['source'] ) ), 0, 120 ) : '',
 	);
 
 	$missing = array();
@@ -261,15 +369,26 @@ function jimenez_handle_estimate() {
 	if ( $lead['email'] ) {
 		$headers[] = 'Reply-To: ' . $lead['name'] . ' <' . $lead['email'] . '>';
 	}
-	wp_mail( $b['lead_to'], sprintf( 'New estimate request: %s in %s', $service_name, $lead['town'] ), implode( "\n", $lines ), $headers );
+	$subject = sprintf( 'New estimate request: %s in %s', $service_name, $lead['town'] ) . ( $lead['lang'] ? ' (en español)' : '' );
+	wp_mail( $b['lead_to'], $subject, implode( "\n", $lines ), $headers );
 
-	// Short reply to the customer.
+	// Short reply to the customer, in the language of the form they used.
 	if ( $lead['email'] ) {
-		wp_mail(
-			$lead['email'],
-			'We got your request - Jimenez Scapez',
-			sprintf( "Hi %s,\n\nThanks for reaching out about %s. Vicente will call you at %s, usually the same day on weekdays (Monday to Friday, 7am to 5pm).\n\nIf you'd rather call us: %s\n\nJimenez Scapez\nHablamos español.", $lead['name'], strtolower( $service_name ), $lead['phone'], $b['phone'] )
-		);
+		if ( $lead['lang'] ) {
+			$es_name = jimenez_form_text( 'es' )['services'];
+			$what    = isset( $es_name[ $lead['service'] ] ) ? strtolower( $es_name[ $lead['service'] ] ) : 'su proyecto';
+			wp_mail(
+				$lead['email'],
+				'Recibimos su solicitud - Jimenez Scapez',
+				sprintf( "Hola %s:\n\nGracias por escribirnos sobre %s. Vicente le llamará al %s, normalmente el mismo día entre semana (lunes a viernes, de 7am a 5pm).\n\nSi prefiere llamarnos: %s\n\nJimenez Scapez", $lead['name'], $what, $lead['phone'], $b['phone'] )
+			);
+		} else {
+			wp_mail(
+				$lead['email'],
+				'We got your request - Jimenez Scapez',
+				sprintf( "Hi %s,\n\nThanks for reaching out about %s. Vicente will call you at %s, usually the same day on weekdays (Monday to Friday, 7am to 5pm).\n\nIf you'd rather call us: %s\n\nJimenez Scapez\nHablamos español.", $lead['name'], strtolower( $service_name ), $lead['phone'], $b['phone'] )
+			);
+		}
 	}
 
 	jimenez_form_return( 'sent' );

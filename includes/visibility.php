@@ -2,6 +2,7 @@
 /**
  * Search visibility and small hardening:
  * - pages marked "_jimenez_noindex" stay out of search and the sitemap until they have real content;
+ * - town x service pages stay out of search until a finished project in that town is published;
  * - /llms.txt gives AI assistants a plain-text summary of the business;
  * - author archives and the public user list no longer reveal the admin username.
  *
@@ -36,8 +37,95 @@ add_action( 'enqueue_block_editor_assets', function () {
 	);
 } );
 
+/**
+ * Lower-case town names from published projects, with "Township", "Twp" and the like removed.
+ *
+ * @return string[]
+ */
+function jimenez_project_towns() {
+	static $towns = null;
+	if ( null === $towns ) {
+		$towns = array();
+		if ( defined( 'JIMENEZ_PROJECT' ) ) {
+			$ids = get_posts( array(
+				'post_type'      => JIMENEZ_PROJECT,
+				'post_status'    => 'publish',
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
+				'no_found_rows'  => true,
+			) );
+			foreach ( $ids as $id ) {
+				$town = jimenez_town_key( (string) get_post_meta( $id, '_js_project_town', true ) );
+				if ( '' !== $town ) {
+					$towns[] = $town;
+				}
+			}
+		}
+	}
+	return $towns;
+}
+
+/** "Washington Township" and "Washington Twp" both become "washington". */
+function jimenez_town_key( $name ) {
+	$name = strtolower( trim( $name ) );
+	$name = preg_replace( '/\b(township|twp\.?|city|borough|boro|nj|new jersey)\b/', ' ', $name );
+	return trim( preg_replace( '/[^a-z ]+/', ' ', preg_replace( '/\s+/', ' ', $name ) ) );
+}
+
+/**
+ * Town x service pages (they carry _jimenez_area and _jimenez_service) read almost the same from town to town.
+ * Each stays out of search until a published project names its town; then it has real local work to show.
+ *
+ * @param int $post_id Page ID.
+ * @return bool
+ */
+function jimenez_page_is_gated( $post_id ) {
+	$area = (string) get_post_meta( $post_id, '_jimenez_area', true );
+	if ( '' === $area || ! get_post_meta( $post_id, '_jimenez_service', true ) ) {
+		return false;
+	}
+	if ( ! apply_filters( 'jimenez_gate_town_pages', true, $post_id ) ) {
+		return false;
+	}
+	$parts = array_filter( array_map( 'jimenez_town_key', preg_split( '/\s*(?:,|&|\band\b)\s*/i', $area ) ) );
+	foreach ( jimenez_project_towns() as $town ) {
+		foreach ( $parts as $part ) {
+			if ( false !== strpos( $town, $part ) || false !== strpos( $part, $town ) ) {
+				return false;
+			}
+		}
+	}
+	return true;
+}
+
+/** IDs of town x service pages that are still gated. */
+function jimenez_gated_page_ids() {
+	static $ids = null;
+	if ( null === $ids ) {
+		$pages = get_posts( array(
+			'post_type'      => 'page',
+			'post_status'    => 'publish',
+			'posts_per_page' => -1,
+			'fields'         => 'ids',
+			'no_found_rows'  => true,
+			'meta_key'       => '_jimenez_area', // phpcs:ignore WordPress.DB.SlowDBQuery
+		) );
+		$ids = array_values( array_filter( array_map( 'intval', $pages ), 'jimenez_page_is_gated' ) );
+	}
+	return $ids;
+}
+
+/* A project going live or coming down can open or close a town page: refresh Yoast's sitemap. */
+add_action( 'transition_post_status', function ( $new, $old, $post ) {
+	if ( defined( 'JIMENEZ_PROJECT' ) && JIMENEZ_PROJECT === $post->post_type && ( 'publish' === $new || 'publish' === $old )
+		&& class_exists( 'WPSEO_Sitemaps_Cache' ) && method_exists( 'WPSEO_Sitemaps_Cache', 'clear' ) ) {
+		WPSEO_Sitemaps_Cache::clear();
+	}
+}, 10, 3 );
+
 add_filter( 'wp_robots', function ( $robots ) {
-	if ( is_singular() && get_post_meta( get_queried_object_id(), '_jimenez_noindex', true ) ) {
+	$id = get_queried_object_id();
+	if ( is_singular() && ( get_post_meta( $id, '_jimenez_noindex', true ) || ( is_page() && jimenez_page_is_gated( $id ) ) ) ) {
 		$robots['noindex'] = true;
 		$robots['follow']  = true;
 	}
@@ -51,6 +139,7 @@ add_filter( 'wp_sitemaps_posts_query_args', function ( $args, $post_type ) {
 			array( 'key' => '_jimenez_noindex', 'compare' => 'NOT EXISTS' ),
 			array( 'key' => '_jimenez_noindex', 'value' => '1', 'compare' => '!=' ),
 		);
+		$args['post__not_in'] = array_merge( isset( $args['post__not_in'] ) ? (array) $args['post__not_in'] : array(), jimenez_gated_page_ids() );
 	}
 	return $args;
 }, 10, 2 );
@@ -73,6 +162,17 @@ add_filter( 'rest_endpoints', function ( $endpoints ) {
 	}
 	return $endpoints;
 } );
+
+/* /review: a short address to give customers, sent on to the Google review form once review_url is set. */
+add_action( 'parse_request', function () {
+	$path = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/' );
+	$b    = jimenez_business();
+	if ( in_array( $path, array( 'review', 'resena', 'reviews' ), true ) && ! empty( $b['review_url'] ) ) {
+		nocache_headers();
+		wp_redirect( esc_url_raw( $b['review_url'] ), 302, 'Jimenez Scapez' ); // phpcs:ignore WordPress.Security.SafeRedirect -- the owner's own Google link.
+		exit;
+	}
+}, 0 );
 
 /* /llms.txt: a plain summary for AI assistants. Built from the same facts as the schema. */
 add_action( 'parse_request', function ( $wp ) {
@@ -103,11 +203,21 @@ add_action( 'parse_request', function ( $wp ) {
 	}
 	$lines[] = '';
 	$lines[] = '## More';
-	foreach ( array( 'service-areas' => 'Service areas', 'cost-guide' => 'What affects the cost', 'faq' => 'FAQ', 'about' => 'About', 'contact' => 'Free estimate' ) as $slug => $label ) {
+	foreach ( array( 'service-areas' => 'Service areas', 'projects' => 'Projects', 'cost-guide' => 'What affects the cost', 'faq' => 'FAQ', 'about' => 'About', 'contact' => 'Free estimate' ) as $slug => $label ) {
 		$page = get_page_by_path( $slug );
 		if ( $page && 'publish' === $page->post_status ) {
 			$lines[] = '- [' . $label . '](' . get_permalink( $page ) . ')';
 		}
+	}
+	if ( function_exists( 'jimenez_spanish_page' ) && jimenez_spanish_page() ) {
+		$lines[] = '- [En español](' . get_permalink( jimenez_spanish_page() ) . ')';
+	}
+	if ( ! empty( $b['hic'] ) ) {
+		$lines[] = '';
+		$lines[] = 'New Jersey Home Improvement Contractor registration: ' . $b['hic'] . '. Insured.';
+	}
+	if ( ! empty( $b['profile_url'] ) ) {
+		$lines[] = 'Google Business Profile: ' . $b['profile_url'];
 	}
 	status_header( 200 );
 	header( 'Content-Type: text/plain; charset=utf-8' );
