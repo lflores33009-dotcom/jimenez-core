@@ -10,6 +10,12 @@
  * 1.1.0
  * - The Spanish page is created at /es/ as a draft, if there is no page there yet.
  *
+ * 1.2.0
+ * - Publishes the Gloucester County, Retaining walls and Paver driveways pages, and rewrites the
+ *   Mullica Hill, Washington Township, Swedesboro, Vineland and Bridgeton pages (area-pages.php).
+ *   A page is only rewritten while it still holds the "[Vicente to confirm]" note.
+ * - Service areas links to the Gloucester County page; the sprinkler page also says "irrigation".
+ *
  * @package jimenez-core
  */
 
@@ -17,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'JIMENEZ_REPAIRS_LEVEL', '1.1.0' );
+define( 'JIMENEZ_REPAIRS_LEVEL', '1.2.0' );
 
 /**
  * Search title and description each page should have, and the text that marks the old wrong value.
@@ -87,6 +93,8 @@ function jimenez_run_repairs( $force = false ) {
 	if ( jimenez_create_spanish_draft() ) {
 		$changed[] = 'es: Spanish page created as a draft';
 	}
+
+	$changed = array_merge( $changed, jimenez_apply_area_pages(), jimenez_apply_link_fixes() );
 
 	if ( $changed && class_exists( 'WPSEO_Sitemaps_Cache' ) && method_exists( 'WPSEO_Sitemaps_Cache', 'clear' ) ) {
 		WPSEO_Sitemaps_Cache::clear();

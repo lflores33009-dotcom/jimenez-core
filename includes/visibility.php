@@ -201,6 +201,29 @@ add_action( 'parse_request', function ( $wp ) {
 			$lines[] = '- [' . $name . '](' . get_permalink( $page ) . '): ' . jimenez_page_description( $page );
 		}
 	}
+	if ( function_exists( 'jimenez_area_pages' ) ) {
+		foreach ( jimenez_area_pages() as $path => $d ) {
+			$page = 'services' === $d['parent'] ? get_page_by_path( $path ) : null;
+			if ( $page && 'publish' === $page->post_status && ! get_post_meta( $page->ID, '_jimenez_noindex', true ) ) {
+				$lines[] = '- [' . $d['title'] . '](' . get_permalink( $page ) . '): ' . jimenez_page_description( $page );
+			}
+		}
+	}
+	$areas_page = get_page_by_path( 'service-areas' );
+	if ( $areas_page ) {
+		$area_lines = array();
+		foreach ( get_pages( array( 'parent' => $areas_page->ID, 'sort_column' => 'menu_order,post_title' ) ) as $page ) {
+			if ( get_post_meta( $page->ID, '_jimenez_noindex', true ) || jimenez_page_is_gated( $page->ID ) ) {
+				continue;
+			}
+			$area_lines[] = '- [' . get_the_title( $page ) . '](' . get_permalink( $page ) . '): ' . jimenez_page_description( $page );
+		}
+		if ( $area_lines ) {
+			$lines[] = '';
+			$lines[] = '## Service areas';
+			$lines   = array_merge( $lines, $area_lines );
+		}
+	}
 	$lines[] = '';
 	$lines[] = '## More';
 	foreach ( array( 'service-areas' => 'Service areas', 'projects' => 'Projects', 'cost-guide' => 'What affects the cost', 'faq' => 'FAQ', 'about' => 'About', 'contact' => 'Free estimate' ) as $slug => $label ) {

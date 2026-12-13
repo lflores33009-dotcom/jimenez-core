@@ -34,7 +34,7 @@ function jimenez_business() {
 		'country'   => 'US',
 		'hours'     => array( 'days' => array( 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday' ), 'opens' => '07:00', 'closes' => '17:00' ),
 		'counties'  => array( 'Cumberland County', 'Salem County', 'Gloucester County', 'Burlington County' ),
-		'towns'     => array( 'Bridgeton', 'Vineland', 'Millville' ),
+		'towns'     => array( 'Bridgeton', 'Vineland', 'Millville', 'Mullica Hill', 'Washington Township (Gloucester County)', 'Swedesboro', 'Woolwich Township' ),
 		'languages' => array( 'en', 'es' ),
 		'services'  => array(
 			'landscape-design'          => 'Landscape design',

@@ -17,6 +17,9 @@ Also in `includes/business.php`:
 ## Town pages wait for a project
 A town + service page (for example Pavers in Vineland) is kept out of Google ("noindex" and out of the sitemaps) until a published Project lists that town. Publish a project with real photos from that town and its pages turn on by themselves. Pages marked by hand with `_jimenez_noindex` stay off. To switch the gate off, add `add_filter( 'jimenez_gate_town_pages', '__return_false' );`.
 
+## Town, county and service pages (1.2.0)
+`includes/area-pages.php` holds the text for Gloucester County, Mullica Hill, Washington Township, Swedesboro and Woolwich, Vineland and Bridgeton, plus two new service pages, Retaining walls and Paver driveways. On the first admin page load after the update it publishes the three new pages and rewrites the five town pages, but only while a town page still holds the "[Vicente to confirm]" note; a page someone has already finished by hand is left alone. The old text stays under Revisions. Facts used, with sources: Gloucester County 302,294 people and 24 towns, Woodbury county seat founded 1683 (U.S. Census 2020, county site); Mullica Hill 4,698 and Harrison Township 13,641 (Census 2020), Historic Preservation Commission review with 45 days to report (Harrison Township code); Washington Township 48,677 on about 21 square miles (Census 2020), zoning office at 523 Egg Harbor Road, Sewell, tree permit (township site); Woolwich nearly tripled 2000-2007 (NJ Department of Agriculture, 2008) and 13,839 in 2023 (Census estimate), hand-drawn patio on the survey (Woolwich code); Vineland about 69 square miles, zoning checklist and 10-business-day decision (city zoning checklist); Bridgeton Historic District, about 2,000 buildings (National Register); NJ One Call 811, 3 to 10 business days (NJ One Call). Pages get their own search title, description and Service schema, and are listed in llms.txt.
+
 ## Spanish page
 1.1.0 creates a **draft** page at /es/ ("Paisajismo y patios en Bridgeton, NJ") with a Spanish estimate form. Read it, then publish. Once published, the home page and /es/ point to each other (hreflang) and llms.txt lists it. Spanish leads say "(en español)" in the email subject, and the customer's auto-reply is in Spanish.
 
@@ -24,7 +27,7 @@ A town + service page (for example Pavers in Vineland) is kept out of Google ("n
 Each lead records where the visitor first came from (for example `google / organic / gbp (landed on /es/)`) and the page the form was sent from. Tag the Google profile's website link with `?utm_source=google&utm_medium=organic&utm_campaign=gbp` so those leads are easy to spot.
 
 ## One-time repairs
-`includes/repairs.php` fixes known wrong values once after an update (1.0.9: the Pennsville and Pittsgrove landscape design search text, and the sprinkler page's "do not index" setting; 1.1.0: the Spanish draft). It only changes a page that still holds the old wrong value, and never publishes anything.
+`includes/repairs.php` fixes known wrong values once after an update (1.0.9: the Pennsville and Pittsgrove landscape design search text, and the sprinkler page's "do not index" setting; 1.1.0: the Spanish draft; 1.2.0: the town, county and service pages above, the Gloucester County link on Service areas, and "irrigation" on the sprinkler page). It only changes a page that still holds the old value.
 
 ## Releasing
 1. Raise `Version:` in `jimenez-core.php` and `JIMENEZ_CORE_VERSION` to the same new number.

@@ -243,6 +243,29 @@ add_action( 'wp_head', function () {
 			);
 		}
 
+		// Town and county pages (area-pages.php): what we do, and where.
+		$hub_area = get_post_meta( $post->ID, '_jimenez_hub_area', true );
+		if ( $hub_area && ! $local_service ) {
+			$hub_in = (string) get_post_meta( $post->ID, '_jimenez_hub_in', true );
+			$place  = array( '@type' => 'Place', 'name' => $hub_area . ', ' . $b['region'] );
+			if ( $hub_in && 'New Jersey' !== $hub_in ) {
+				$place['containedInPlace'] = array( '@type' => 'AdministrativeArea', 'name' => $hub_in . ', ' . $b['region'] );
+			} else {
+				$place['@type']            = 'AdministrativeArea';
+				$place['containedInPlace'] = array( '@type' => 'State', 'name' => 'New Jersey' );
+			}
+			$graph[] = array(
+				'@type'       => 'Service',
+				'@id'         => get_permalink( $post ) . '#service',
+				'name'        => 'Landscaping and hardscaping in ' . $hub_area . ', ' . $b['region'],
+				'serviceType' => 'Landscaping and hardscaping',
+				'description' => jimenez_page_description( $post ),
+				'provider'    => array( '@id' => $biz_id ),
+				'areaServed'  => $place,
+				'url'         => get_permalink( $post ),
+			);
+		}
+
 		$faqs = jimenez_collect_faqs( parse_blocks( $post->post_content ) );
 		if ( $faqs ) {
 			$graph[] = array(
