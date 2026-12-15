@@ -192,7 +192,7 @@ add_action( 'wp_head', function () {
 
 	$graph = array( $business );
 
-	if ( is_front_page() ) {
+	if ( is_front_page() && ! defined( 'WPSEO_VERSION' ) ) { // Yoast prints the WebSite node itself (see below).
 		$graph[] = array(
 			'@type'     => 'WebSite',
 			'@id'       => $home . '#website',
@@ -280,3 +280,51 @@ add_action( 'wp_head', function () {
 
 	echo '<script type="application/ld+json">' . wp_json_encode( array( '@context' => 'https://schema.org', '@graph' => $graph ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
 }, 5 );
+
+/*
+ * Yoast prints its own WebSite and Organization nodes. Make them say the business name (not the
+ * WordPress site title, which was "jimenezscapez"), point the website at the business, and carry
+ * the same profile links, so Google sees one business with one name.
+ */
+add_filter( 'wpseo_schema_website', function ( $data ) {
+	$b                     = jimenez_business();
+	$data['name']          = $b['name'];
+	$data['alternateName'] = array( 'Jimenez Scapez Landscaping', wp_parse_url( home_url(), PHP_URL_HOST ) );
+	$data['inLanguage']    = 'en-US';
+	return $data;
+} );
+add_filter( 'wpseo_schema_organization', function ( $data ) {
+	$b            = jimenez_business();
+	$data['name'] = $b['name'];
+	$same_as      = array_values( array_filter( array_merge( array( $b['profile_url'] ), (array) $b['same_as'] ) ) );
+	if ( $same_as ) {
+		$data['sameAs'] = array_values( array_unique( array_merge( isset( $data['sameAs'] ) ? (array) $data['sameAs'] : array(), $same_as ) ) );
+	}
+	return $data;
+} );
+add_filter( 'wpseo_schema_company_name', function () {
+	return jimenez_business()['name'];
+} );
+add_filter( 'wpseo_opengraph_site_name', function () {
+	return jimenez_business()['name'];
+} );
+
+/* The shorter titles from repairs.php, even where Yoast keeps the old one somewhere else (a template, the blog page). */
+add_filter( 'wpseo_title', function ( $title ) {
+	if ( function_exists( 'jimenez_short_titles' ) ) {
+		foreach ( jimenez_short_titles() as $titles ) {
+			if ( $title === $titles[0] ) {
+				return $titles[1];
+			}
+		}
+	}
+	return $title;
+} );
+
+/* Category archives: "Snow removal: answers for South Jersey | Jimenez Scapez" instead of "Snow removal Archives - jimenezscapez". */
+add_filter( 'wpseo_title', function ( $title ) {
+	if ( is_category() && ( false !== stripos( $title, 'Archives' ) || false !== strpos( $title, 'jimenezscapez' ) ) ) {
+		$title = single_cat_title( '', false ) . ': answers for South Jersey | ' . jimenez_business()['name'];
+	}
+	return $title;
+} );

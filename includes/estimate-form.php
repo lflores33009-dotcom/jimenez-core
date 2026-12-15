@@ -100,6 +100,8 @@ function jimenez_form_text( $lang ) {
 				'sprinkler-installation'   => 'Sistemas de riego',
 				'snow-removal'             => 'Remoción de nieve',
 				'christmas-lights'         => 'Luces de Navidad',
+				'retaining-walls'          => 'Muros de contención',
+				'paver-driveways'          => 'Entradas de adoquín',
 			),
 			'fields'    => array( 'name' => 'nombre', 'phone' => 'teléfono', 'email' => 'correo electrónico', 'town' => 'pueblo o ciudad', 'service' => 'servicio', 'photos' => 'fotos (JPG, PNG o WebP, 8 MB cada una, máximo 3)' ),
 		);

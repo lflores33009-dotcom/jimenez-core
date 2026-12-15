@@ -123,13 +123,89 @@ add_action( 'transition_post_status', function ( $new, $old, $post ) {
 	}
 }, 10, 3 );
 
+/**
+ * True if a page stays out of search: marked hidden, a gated town x service page, or under a hidden page
+ * (a town hub waiting for details hides every page below it, whatever the page's own settings say).
+ *
+ * @param int $post_id Post ID.
+ * @return bool
+ */
+function jimenez_page_hidden( $post_id ) {
+	$post_id = (int) $post_id;
+	if ( ! $post_id ) {
+		return false;
+	}
+	if ( get_post_meta( $post_id, '_jimenez_noindex', true ) ) {
+		return true;
+	}
+	if ( 'page' !== get_post_type( $post_id ) ) {
+		return false;
+	}
+	if ( jimenez_page_is_gated( $post_id ) ) {
+		return true;
+	}
+	foreach ( get_post_ancestors( $post_id ) as $ancestor ) {
+		if ( get_post_meta( $ancestor, '_jimenez_noindex', true ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/** IDs of published pages that sit under a hidden page. */
+function jimenez_hidden_child_page_ids() {
+	static $ids = null;
+	if ( null === $ids ) {
+		$ids = array();
+		foreach ( jimenez_noindex_page_ids() as $parent ) {
+			$ids = array_merge( $ids, array_map( 'intval', wp_list_pluck( get_pages( array( 'child_of' => $parent, 'post_status' => 'publish' ) ), 'ID' ) ) );
+		}
+		$ids = array_values( array_unique( $ids ) );
+	}
+	return $ids;
+}
+
 add_filter( 'wp_robots', function ( $robots ) {
-	$id = get_queried_object_id();
-	if ( is_singular() && ( get_post_meta( $id, '_jimenez_noindex', true ) || ( is_page() && jimenez_page_is_gated( $id ) ) ) ) {
+	if ( is_singular() && jimenez_page_hidden( get_queried_object_id() ) ) {
 		$robots['noindex'] = true;
 		$robots['follow']  = true;
 	}
 	return $robots;
+} );
+
+/* Yoast builds its own robots value; a page's "allow in search" setting there must not reopen a hidden page. */
+add_filter( 'wpseo_robots_array', function ( $robots ) {
+	if ( is_singular() && jimenez_page_hidden( get_queried_object_id() ) ) {
+		$robots['index']  = 'noindex';
+		$robots['follow'] = 'follow';
+	}
+	return $robots;
+} );
+
+/* A blog category with fewer than 3 posts is a thin list page: keep it out of search until it grows. */
+function jimenez_thin_category( $term = null ) {
+	$term = $term ? $term : ( is_category() ? get_queried_object() : null );
+	return $term instanceof WP_Term && 'category' === $term->taxonomy && (int) $term->count < 3;
+}
+add_filter( 'wp_robots', function ( $robots ) {
+	if ( is_category() && ! is_paged() && jimenez_thin_category() ) {
+		$robots['noindex'] = true;
+		$robots['follow']  = true;
+	}
+	return $robots;
+} );
+add_filter( 'wpseo_robots_array', function ( $robots ) {
+	if ( is_category() && jimenez_thin_category() ) {
+		$robots['index'] = 'noindex';
+	}
+	return $robots;
+} );
+add_filter( 'wpseo_exclude_from_sitemap_by_term_ids', function ( $ids ) {
+	$thin = get_terms( array( 'taxonomy' => 'category', 'hide_empty' => false, 'fields' => 'ids' ) );
+	$thin = is_array( $thin ) ? array_filter( $thin, function ( $id ) {
+		return jimenez_thin_category( get_term( $id, 'category' ) );
+	} ) : array();
+	return array_values( array_unique( array_merge( (array) $ids, array_map( 'intval', $thin ) ) ) );
 } );
 
 add_filter( 'wp_sitemaps_posts_query_args', function ( $args, $post_type ) {
@@ -139,7 +215,7 @@ add_filter( 'wp_sitemaps_posts_query_args', function ( $args, $post_type ) {
 			array( 'key' => '_jimenez_noindex', 'compare' => 'NOT EXISTS' ),
 			array( 'key' => '_jimenez_noindex', 'value' => '1', 'compare' => '!=' ),
 		);
-		$args['post__not_in'] = array_merge( isset( $args['post__not_in'] ) ? (array) $args['post__not_in'] : array(), jimenez_gated_page_ids() );
+		$args['post__not_in'] = array_merge( isset( $args['post__not_in'] ) ? (array) $args['post__not_in'] : array(), jimenez_gated_page_ids(), jimenez_hidden_child_page_ids() );
 	}
 	return $args;
 }, 10, 2 );
@@ -203,7 +279,7 @@ add_action( 'parse_request', function ( $wp ) {
 	}
 	if ( function_exists( 'jimenez_area_pages' ) ) {
 		foreach ( jimenez_area_pages() as $path => $d ) {
-			$page = 'services' === $d['parent'] ? get_page_by_path( $path ) : null;
+			$page = 'services' === $d['parent'] && ! isset( $b['services'][ basename( $path ) ] ) ? get_page_by_path( $path ) : null;
 			if ( $page && 'publish' === $page->post_status && ! get_post_meta( $page->ID, '_jimenez_noindex', true ) ) {
 				$lines[] = '- [' . $d['title'] . '](' . get_permalink( $page ) . '): ' . jimenez_page_description( $page );
 			}
@@ -213,7 +289,7 @@ add_action( 'parse_request', function ( $wp ) {
 	if ( $areas_page ) {
 		$area_lines = array();
 		foreach ( get_pages( array( 'parent' => $areas_page->ID, 'sort_column' => 'menu_order,post_title' ) ) as $page ) {
-			if ( get_post_meta( $page->ID, '_jimenez_noindex', true ) || jimenez_page_is_gated( $page->ID ) ) {
+			if ( jimenez_page_hidden( $page->ID ) ) {
 				continue;
 			}
 			$area_lines[] = '- [' . get_the_title( $page ) . '](' . get_permalink( $page ) . '): ' . jimenez_page_description( $page );

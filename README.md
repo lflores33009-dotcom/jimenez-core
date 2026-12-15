@@ -29,6 +29,14 @@ Each lead records where the visitor first came from (for example `google / organ
 ## One-time repairs
 `includes/repairs.php` fixes known wrong values once after an update (1.0.9: the Pennsville and Pittsgrove landscape design search text, and the sprinkler page's "do not index" setting; 1.1.0: the Spanish draft; 1.2.0: the town, county and service pages above, the Gloucester County link on Service areas, and "irrigation" on the sprinkler page). It only changes a page that still holds the old value.
 
+## 1.3.0: settings screen, search fixes, IndexNow
+- **Settings > Jimenez Scapez** (no code needed): paste the Google profile link, the "write a review" link, other profiles (one per line) and the HIC number. They add to the values in `includes/business.php`. Only https links are kept.
+- Site name: if the site title (or Yoast's site name) is empty or still "jimenezscapez", it becomes "Jimenez Scapez" once. Yoast's WebSite and Organization schema and the share title use the business name.
+- Hidden pages: a page under a hidden or gated parent is hidden too (fixes the Woodstown paver page), with noindex in Yoast and out of both sitemaps. Categories with fewer than 3 posts get noindex and leave the sitemap.
+- Shorter search titles for Blog, Swedesboro, Washington Township, Gloucester County and Sprinklers, changed only where the old title is still stored.
+- IndexNow: Bing and other engines are told when a page is published or changed (key file at `/<key>.txt`). It is off on test sites. After the update it sends every public page once.
+- New services in the business data: Retaining walls and Paver driveways (also in the estimate form, in English and Spanish).
+
 ## Releasing
 1. Raise `Version:` in `jimenez-core.php` and `JIMENEZ_CORE_VERSION` to the same new number.
 2. Commit and push to `main`. No tag is needed.

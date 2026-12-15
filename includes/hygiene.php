@@ -57,7 +57,7 @@ function jimenez_noindex_page_ids() {
 }
 
 add_filter( 'wpseo_exclude_from_sitemap_by_post_ids', function ( $ids ) {
-	return array_values( array_unique( array_merge( (array) $ids, jimenez_noindex_page_ids(), jimenez_gated_page_ids() ) ) );
+	return array_values( array_unique( array_merge( (array) $ids, jimenez_noindex_page_ids(), jimenez_gated_page_ids(), jimenez_hidden_child_page_ids() ) ) );
 } );
 
 add_filter( 'wpseo_sitemap_exclude_author', '__return_empty_array' );   // Yoast: no author sitemap (author URLs redirect home).

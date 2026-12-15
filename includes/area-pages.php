@@ -149,7 +149,7 @@ function jimenez_area_pages() {
 		'parent'        => 'service-areas',
 		'title'         => 'Gloucester County',
 		'hub'           => array( 'Gloucester County', 'New Jersey' ),
-		'seo_title'     => 'Landscaping & Paver Patios in Gloucester County, NJ | Jimenez Scapez',
+		'seo_title'     => 'Paver Patios in Gloucester County, NJ | Jimenez Scapez',
 		'desc'          => 'Paver patios, outdoor living, pool decks and landscape design across Gloucester County, NJ, from Mullica Hill to Washington Township. Free estimate.',
 		'eyebrow'       => 'Gloucester County, NJ',
 		'h1'            => array( 'Landscaping and hardscaping in ', 'Gloucester County', '' ),
@@ -257,7 +257,7 @@ function jimenez_area_pages() {
 		'parent'        => 'service-areas',
 		'title'         => 'Washington Township',
 		'hub'           => array( 'Washington Township', 'Gloucester County' ),
-		'seo_title'     => 'Paver Patios & Landscaping in Washington Township, NJ | Jimenez Scapez',
+		'seo_title'     => 'Paver Patios, Washington Township NJ | Jimenez Scapez',
 		'desc'          => 'Paver patios, outdoor living and landscape design in Washington Township, Gloucester County (Sewell, Turnersville). Owner on site. Free estimate.',
 		'eyebrow'       => 'Washington Township, Gloucester County',
 		'h1'            => array( 'Landscaping and paver patios in ', 'Washington Township', '' ),
@@ -307,7 +307,7 @@ function jimenez_area_pages() {
 		'parent'        => 'service-areas',
 		'title'         => 'Swedesboro and Woolwich',
 		'hub'           => array( 'Swedesboro and Woolwich Township', 'Gloucester County' ),
-		'seo_title'     => 'Paver Patios & Landscaping in Swedesboro & Woolwich, NJ | Jimenez Scapez',
+		'seo_title'     => 'Paver Patios in Swedesboro & Woolwich, NJ | Jimenez Scapez',
 		'desc'          => 'Paver patios, outdoor living and pool decks in Swedesboro and Woolwich Township, Gloucester County. Owner on every job. Free site visit and quote.',
 		'eyebrow'       => 'Swedesboro and Woolwich, NJ',
 		'h1'            => array( 'Paver patios and landscaping in ', 'Swedesboro and Woolwich', '' ),
@@ -653,8 +653,8 @@ function jimenez_apply_link_fixes() {
 		}
 		$title = (string) get_post_meta( $sprinkler->ID, '_yoast_wpseo_title', true );
 		if ( '' === $title || false === stripos( $title, 'irrigation' ) ) {
-			update_post_meta( $sprinkler->ID, '_yoast_wpseo_title', 'Sprinkler & Irrigation Installation, South Jersey | Jimenez Scapez' );
-			update_post_meta( $sprinkler->ID, '_jimenez_seo_title', 'Sprinkler & Irrigation Installation, South Jersey | Jimenez Scapez' );
+			update_post_meta( $sprinkler->ID, '_yoast_wpseo_title', 'Sprinkler Installation, South Jersey | Jimenez Scapez' );
+			update_post_meta( $sprinkler->ID, '_jimenez_seo_title', 'Sprinkler Installation, South Jersey | Jimenez Scapez' );
 			$changed[] = 'services/sprinkler-installation: search title';
 		}
 	}

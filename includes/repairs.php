@@ -16,6 +16,12 @@
  *   A page is only rewritten while it still holds the "[Vicente to confirm]" note.
  * - Service areas links to the Gloucester County page; the sprinkler page also says "irrigation".
  *
+ * 1.3.0
+ * - The WordPress site title and Yoast's site and organization names become "Jimenez Scapez"
+ *   (they read "jimenezscapez", which Google can show as the site name). Only if they still say that.
+ * - Six search titles that were too long get shorter versions, only where the old title is still there.
+ * - Every public page is sent to IndexNow once, so Bing picks up the whole site.
+ *
  * @package jimenez-core
  */
 
@@ -23,7 +29,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'JIMENEZ_REPAIRS_LEVEL', '1.2.0' );
+define( 'JIMENEZ_REPAIRS_LEVEL', '1.3.0' );
 
 /**
  * Search title and description each page should have, and the text that marks the old wrong value.
@@ -94,12 +100,76 @@ function jimenez_run_repairs( $force = false ) {
 		$changed[] = 'es: Spanish page created as a draft';
 	}
 
-	$changed = array_merge( $changed, jimenez_apply_area_pages(), jimenez_apply_link_fixes() );
+	$changed = array_merge( $changed, jimenez_apply_area_pages(), jimenez_apply_link_fixes(), jimenez_fix_site_name(), jimenez_shorten_titles() );
 
 	if ( $changed && class_exists( 'WPSEO_Sitemaps_Cache' ) && method_exists( 'WPSEO_Sitemaps_Cache', 'clear' ) ) {
 		WPSEO_Sitemaps_Cache::clear();
 	}
+	if ( version_compare( (string) get_option( 'jimenez_repairs_level', '0' ), '1.3.0', '<' ) && function_exists( 'jimenez_indexnow_submit' )
+		&& jimenez_indexnow_submit( jimenez_indexnow_all_urls() ) ) {
+		$changed[] = 'IndexNow: all public pages sent';
+	}
 	update_option( 'jimenez_repairs_level', JIMENEZ_REPAIRS_LEVEL, false );
+	return $changed;
+}
+
+/**
+ * "jimenezscapez" (any case, no space) becomes "Jimenez Scapez" in the WordPress title and Yoast's names.
+ *
+ * @return string[]
+ */
+function jimenez_fix_site_name() {
+	$changed = array();
+	$name    = jimenez_business()['name'];
+	$is_old  = function ( $value ) use ( $name ) {
+		$value = trim( (string) $value );
+		return $value !== $name && ( '' === $value || 'jimenezscapez' === strtolower( str_replace( array( ' ', '-', '_' ), '', $value ) ) );
+	};
+	if ( $is_old( get_option( 'blogname' ) ) ) {
+		update_option( 'blogname', $name );
+		$changed[] = 'Site title: ' . $name;
+	}
+	if ( class_exists( 'WPSEO_Options' ) && method_exists( 'WPSEO_Options', 'get' ) && method_exists( 'WPSEO_Options', 'set' ) ) {
+		foreach ( array( 'website_name', 'company_name' ) as $key ) {
+			if ( $is_old( WPSEO_Options::get( $key, '' ) ) ) {
+				WPSEO_Options::set( $key, $name );
+				$changed[] = 'Yoast ' . $key . ': ' . $name;
+			}
+		}
+	}
+	return $changed;
+}
+
+/**
+ * Shorter search titles (under 60 characters, so Google does not cut them). Path => [ old, new ].
+ *
+ * @return array
+ */
+function jimenez_short_titles() {
+	return array(
+		'blog'                              => array( 'Blog: Landscaping, Hardscaping and Snow Removal in South Jersey | Jimenez Scapez', 'Landscaping & Hardscaping Answers | Jimenez Scapez' ),
+		'service-areas/swedesboro'          => array( 'Paver Patios & Landscaping in Swedesboro & Woolwich, NJ | Jimenez Scapez', 'Paver Patios in Swedesboro & Woolwich, NJ | Jimenez Scapez' ),
+		'service-areas/washington-township' => array( 'Paver Patios & Landscaping in Washington Township, NJ | Jimenez Scapez', 'Paver Patios, Washington Township NJ | Jimenez Scapez' ),
+		'service-areas/gloucester-county'   => array( 'Landscaping & Paver Patios in Gloucester County, NJ | Jimenez Scapez', 'Paver Patios in Gloucester County, NJ | Jimenez Scapez' ),
+		'services/sprinkler-installation'   => array( 'Sprinkler & Irrigation Installation, South Jersey | Jimenez Scapez', 'Sprinkler Installation, South Jersey | Jimenez Scapez' ),
+	);
+}
+
+/** @return string[] */
+function jimenez_shorten_titles() {
+	$changed = array();
+	foreach ( jimenez_short_titles() as $path => $titles ) {
+		$page = get_page_by_path( $path );
+		if ( ! $page ) {
+			continue;
+		}
+		foreach ( array( '_yoast_wpseo_title', '_jimenez_seo_title' ) as $key ) {
+			if ( $titles[0] === (string) get_post_meta( $page->ID, $key, true ) ) {
+				update_post_meta( $page->ID, $key, $titles[1] );
+				$changed[] = $path . ': shorter title (' . $key . ')';
+			}
+		}
+	}
 	return $changed;
 }
 

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Jimenez Scapez Core
  * Description: Business details, schema markup, meta tags, breadcrumbs, the free-estimate form and the Projects gallery for jimenezscapez.com. Keeps working if the theme changes.
- * Version: 1.2.0
+ * Version: 1.3.0
  * Requires at least: 6.6
  * Requires PHP: 7.4
  * Author: Jimenez Scapez
@@ -17,9 +17,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 define( 'JIMENEZ_CORE_DIR', __DIR__ );
-define( 'JIMENEZ_CORE_VERSION', '1.2.0' );
+define( 'JIMENEZ_CORE_VERSION', '1.3.0' );
 
 require_once JIMENEZ_CORE_DIR . '/includes/business.php';
+require_once JIMENEZ_CORE_DIR . '/includes/settings.php';
+require_once JIMENEZ_CORE_DIR . '/includes/indexnow.php';
 require_once JIMENEZ_CORE_DIR . '/includes/seo.php';
 require_once JIMENEZ_CORE_DIR . '/includes/estimate-form.php';
 require_once JIMENEZ_CORE_DIR . '/includes/visibility.php';

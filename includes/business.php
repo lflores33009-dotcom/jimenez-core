@@ -49,7 +49,21 @@ function jimenez_business() {
 			'sprinkler-installation'    => 'Sprinkler installation',
 			'snow-removal'              => 'Snow removal',
 			'christmas-lights'          => 'Christmas lights',
+			'retaining-walls'           => 'Retaining walls',
+			'paver-driveways'           => 'Paver driveways',
 		),
 	);
+	// Links and numbers the owner fills in under Settings > Jimenez Scapez (settings.php).
+	$saved = get_option( 'jimenez_business_settings', array() );
+	if ( is_array( $saved ) ) {
+		foreach ( array( 'profile_url', 'review_url', 'hic' ) as $key ) {
+			if ( ! empty( $saved[ $key ] ) ) {
+				$defaults[ $key ] = (string) $saved[ $key ];
+			}
+		}
+		if ( ! empty( $saved['same_as'] ) && is_array( $saved['same_as'] ) ) {
+			$defaults['same_as'] = array_values( array_unique( array_merge( (array) $defaults['same_as'], $saved['same_as'] ) ) );
+		}
+	}
 	return apply_filters( 'jimenez_business', $defaults );
 }
