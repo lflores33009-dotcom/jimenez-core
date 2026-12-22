@@ -44,6 +44,12 @@ Each lead records where the visitor first came from (for example `google / organ
 - On service pages, a link to a town page still hidden from search goes to that town's main page, if that one is visible. It switches back by itself once a project opens the town page.
 - The changes are in `includes/page-wording.php`. Each runs only where the old text is still on the page.
 
+## 1.3.2: closing sections
+- Every service, town and county page ends with a heading that names the result in the words people search ("Transform your backyard with a new paver patio"), what happens next, and one gold button ("Transform my backyard"). Edit the words on the page itself; the theme's phone button at the top copies the last estimate button.
+- Service pages get a "Get my price in writing" button right after the cost section.
+- County cards on the home page and Service areas are all links. Salem and Burlington have no page yet, so they lead to their card on Service areas, and from there to the form.
+- The words are in `includes/closing.php`. They apply only where the old closing is still on the page.
+
 ## Releasing
 1. Raise `Version:` in `jimenez-core.php` and `JIMENEZ_CORE_VERSION` to the same new number.
 2. Commit and push to `main`. No tag is needed.

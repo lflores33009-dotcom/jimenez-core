@@ -34,7 +34,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'JIMENEZ_REPAIRS_LEVEL', '1.3.1' );
+define( 'JIMENEZ_REPAIRS_LEVEL', '1.3.2' );
 
 /**
  * Search title and description each page should have, and the text that marks the old wrong value.
@@ -105,7 +105,7 @@ function jimenez_run_repairs( $force = false ) {
 		$changed[] = 'es: Spanish page created as a draft';
 	}
 
-	$changed = array_merge( $changed, jimenez_apply_area_pages(), jimenez_apply_link_fixes(), jimenez_fix_site_name(), jimenez_shorten_titles(), jimenez_apply_page_wording() );
+	$changed = array_merge( $changed, jimenez_apply_area_pages(), jimenez_apply_link_fixes(), jimenez_fix_site_name(), jimenez_shorten_titles(), jimenez_apply_page_wording(), jimenez_apply_closings() );
 
 	if ( $changed && class_exists( 'WPSEO_Sitemaps_Cache' ) && method_exists( 'WPSEO_Sitemaps_Cache', 'clear' ) ) {
 		WPSEO_Sitemaps_Cache::clear();
