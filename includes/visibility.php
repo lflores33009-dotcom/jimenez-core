@@ -323,3 +323,23 @@ add_action( 'parse_request', function ( $wp ) {
 	echo implode( "\n", $lines ) . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- plain text built from site data.
 	exit;
 }, 0 );
+
+/**
+ * On service pages, a link to a town page that is still hidden from search goes to that town's main page instead,
+ * so the link helps a page Google can show. The stored text is not changed: once a project opens the town page,
+ * its own link comes back. If the town's main page is hidden too, the link stays as it is.
+ */
+add_filter( 'the_content', function ( $content ) {
+	$page = get_post();
+	if ( ! $page || 'page' !== $page->post_type || ! $page->post_parent || 'services' !== get_post_field( 'post_name', $page->post_parent ) ) {
+		return $content;
+	}
+	return preg_replace_callback( '#href="(?:' . preg_quote( untrailingslashit( home_url() ), '#' ) . ')?/service-areas/([a-z0-9-]+)/([a-z0-9-]+)/"#', function ( $m ) {
+		$child = get_page_by_path( "service-areas/{$m[1]}/{$m[2]}" );
+		$hub   = get_page_by_path( "service-areas/{$m[1]}" );
+		if ( ! $child || ! $hub || 'publish' !== $hub->post_status || ! jimenez_page_hidden( $child->ID ) || jimenez_page_hidden( $hub->ID ) ) {
+			return $m[0];
+		}
+		return 'href="/service-areas/' . $m[1] . '/"';
+	}, $content );
+}, 20 );

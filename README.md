@@ -37,6 +37,13 @@ Each lead records where the visitor first came from (for example `google / organ
 - IndexNow: Bing and other engines are told when a page is published or changed (key file at `/<key>.txt`). It is off on test sites. After the update it sends every public page once.
 - New services in the business data: Retaining walls and Paver driveways (also in the estimate form, in English and Spanish).
 
+## 1.3.1: wording and links on existing pages
+- Gloucester County page: title, heading and first line say "patio contractor", the search Google is already testing it for.
+- Swedesboro and Woolwich page: a fire pit section, one question and one "before you build" step.
+- Home, Hardscaping, Water and fire features and the Cost guide link to Retaining walls, Paver driveways, Gloucester County and Swedesboro.
+- On service pages, a link to a town page still hidden from search goes to that town's main page, if that one is visible. It switches back by itself once a project opens the town page.
+- The changes are in `includes/page-wording.php`. Each runs only where the old text is still on the page.
+
 ## Releasing
 1. Raise `Version:` in `jimenez-core.php` and `JIMENEZ_CORE_VERSION` to the same new number.
 2. Commit and push to `main`. No tag is needed.

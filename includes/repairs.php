@@ -22,6 +22,11 @@
  * - Six search titles that were too long get shorter versions, only where the old title is still there.
  * - Every public page is sent to IndexNow once, so Bing picks up the whole site.
  *
+ * 1.3.1 (page-wording.php)
+ * - Gloucester County says "patio contractor"; Swedesboro and Woolwich gets a fire pit section.
+ * - Home, Hardscaping, Fire features and the Cost guide link to Retaining walls, Paver driveways,
+ *   Gloucester County and Swedesboro. Each change only runs where the old text is still there.
+ *
  * @package jimenez-core
  */
 
@@ -29,7 +34,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'JIMENEZ_REPAIRS_LEVEL', '1.3.0' );
+define( 'JIMENEZ_REPAIRS_LEVEL', '1.3.1' );
 
 /**
  * Search title and description each page should have, and the text that marks the old wrong value.
@@ -100,7 +105,7 @@ function jimenez_run_repairs( $force = false ) {
 		$changed[] = 'es: Spanish page created as a draft';
 	}
 
-	$changed = array_merge( $changed, jimenez_apply_area_pages(), jimenez_apply_link_fixes(), jimenez_fix_site_name(), jimenez_shorten_titles() );
+	$changed = array_merge( $changed, jimenez_apply_area_pages(), jimenez_apply_link_fixes(), jimenez_fix_site_name(), jimenez_shorten_titles(), jimenez_apply_page_wording() );
 
 	if ( $changed && class_exists( 'WPSEO_Sitemaps_Cache' ) && method_exists( 'WPSEO_Sitemaps_Cache', 'clear' ) ) {
 		WPSEO_Sitemaps_Cache::clear();
@@ -141,7 +146,7 @@ function jimenez_fix_site_name() {
 }
 
 /**
- * Shorter search titles (under 60 characters, so Google does not cut them). Path => [ old, new ].
+ * Shorter search titles (under 60 characters, so Google does not cut them). Path => [ old (one or a list), new ].
  *
  * @return array
  */
@@ -150,7 +155,7 @@ function jimenez_short_titles() {
 		'blog'                              => array( 'Blog: Landscaping, Hardscaping and Snow Removal in South Jersey | Jimenez Scapez', 'Landscaping & Hardscaping Answers | Jimenez Scapez' ),
 		'service-areas/swedesboro'          => array( 'Paver Patios & Landscaping in Swedesboro & Woolwich, NJ | Jimenez Scapez', 'Paver Patios in Swedesboro & Woolwich, NJ | Jimenez Scapez' ),
 		'service-areas/washington-township' => array( 'Paver Patios & Landscaping in Washington Township, NJ | Jimenez Scapez', 'Paver Patios, Washington Township NJ | Jimenez Scapez' ),
-		'service-areas/gloucester-county'   => array( 'Landscaping & Paver Patios in Gloucester County, NJ | Jimenez Scapez', 'Paver Patios in Gloucester County, NJ | Jimenez Scapez' ),
+		'service-areas/gloucester-county'   => array( array( 'Landscaping & Paver Patios in Gloucester County, NJ | Jimenez Scapez', 'Paver Patios in Gloucester County, NJ | Jimenez Scapez' ), 'Patio Contractor in Gloucester County, NJ | Jimenez Scapez' ),
 		'services/sprinkler-installation'   => array( 'Sprinkler & Irrigation Installation, South Jersey | Jimenez Scapez', 'Sprinkler Installation, South Jersey | Jimenez Scapez' ),
 	);
 }
@@ -164,7 +169,7 @@ function jimenez_shorten_titles() {
 			continue;
 		}
 		foreach ( array( '_yoast_wpseo_title', '_jimenez_seo_title' ) as $key ) {
-			if ( $titles[0] === (string) get_post_meta( $page->ID, $key, true ) ) {
+			if ( in_array( (string) get_post_meta( $page->ID, $key, true ), (array) $titles[0], true ) ) {
 				update_post_meta( $page->ID, $key, $titles[1] );
 				$changed[] = $path . ': shorter title (' . $key . ')';
 			}

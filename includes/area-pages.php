@@ -149,11 +149,11 @@ function jimenez_area_pages() {
 		'parent'        => 'service-areas',
 		'title'         => 'Gloucester County',
 		'hub'           => array( 'Gloucester County', 'New Jersey' ),
-		'seo_title'     => 'Paver Patios in Gloucester County, NJ | Jimenez Scapez',
-		'desc'          => 'Paver patios, outdoor living, pool decks and landscape design across Gloucester County, NJ, from Mullica Hill to Washington Township. Free estimate.',
+		'seo_title'     => 'Patio Contractor in Gloucester County, NJ | Jimenez Scapez',
+		'desc'          => 'Patio contractor for Gloucester County, NJ. Paver patios, outdoor living and pool decks from Mullica Hill to Washington Township. Free estimate.',
 		'eyebrow'       => 'Gloucester County, NJ',
-		'h1'            => array( 'Landscaping and hardscaping in ', 'Gloucester County', '' ),
-		'lede'          => 'Jimenez Scapez designs and builds paver patios, outdoor living spaces, pool decks and planting across Gloucester County, New Jersey. Owner Vicente Jimenez is on site for every job.',
+		'h1'            => array( 'Patio and landscaping contractor in ', 'Gloucester County', '' ),
+		'lede'          => 'Jimenez Scapez is a patio contractor based in Bridgeton. We design and build paver patios, outdoor living spaces, pool decks and planting across Gloucester County, New Jersey. Owner Vicente Jimenez is on site for every job.',
 		'about_eyebrow' => 'Local',
 		'about_h2'      => 'Gloucester County at a glance',
 		'about'         => array(
@@ -165,7 +165,7 @@ function jimenez_area_pages() {
 		'work_h2'       => 'Patios, outdoor living and design in Gloucester County',
 		'work'          => array(
 			array( 'Paver patios and walkways', 'Interlocking concrete pavers or natural stone, laid on a compacted base built for South Jersey’s freeze and thaw. We also build the walkways, steps and <a href="/services/retaining-walls/">retaining walls</a> that tie a patio to the house and the yard.' ),
-			array( 'Outdoor living and pool decks', 'Outdoor kitchens, pergolas, seating walls and fire pits planned as one space, and pavers, natural stone or travertine around the pool.' ),
+			array( 'Outdoor living and pool decks', 'Outdoor kitchens, pergolas, seating walls and <a href="/services/water-and-fire-features/">fire pits</a> planned as one space, and pavers, natural stone or travertine around the pool.' ),
 			array( 'Landscape design and planting', 'A plan for the whole yard, drawn by the team that builds it: planting beds, lawn, low-voltage lighting and <a href="/services/sprinkler-installation/">sprinklers</a>.' ),
 			array( 'Paver driveways', 'Paver and stone <a href="/services/paver-driveways/">driveways</a> built on a deeper base than a patio, because they carry cars.' ),
 		),
@@ -308,10 +308,10 @@ function jimenez_area_pages() {
 		'title'         => 'Swedesboro and Woolwich',
 		'hub'           => array( 'Swedesboro and Woolwich Township', 'Gloucester County' ),
 		'seo_title'     => 'Paver Patios in Swedesboro & Woolwich, NJ | Jimenez Scapez',
-		'desc'          => 'Paver patios, outdoor living and pool decks in Swedesboro and Woolwich Township, Gloucester County. Owner on every job. Free site visit and quote.',
+		'desc'          => 'Paver patios, fire pits and pool decks in Swedesboro and Woolwich Township, Gloucester County. Owner on every job. Free site visit and quote.',
 		'eyebrow'       => 'Swedesboro and Woolwich, NJ',
 		'h1'            => array( 'Paver patios and landscaping in ', 'Swedesboro and Woolwich', '' ),
-		'lede'          => 'Jimenez Scapez designs and builds paver patios, outdoor living spaces and pool decks in Swedesboro and Woolwich Township, Gloucester County.',
+		'lede'          => 'Jimenez Scapez designs and builds paver patios, fire pits, outdoor living spaces and pool decks in Swedesboro and Woolwich Township, Gloucester County.',
 		'about_eyebrow' => 'Local',
 		'about_h2'      => 'A borough and a fast-growing township',
 		'about'         => array(
@@ -325,6 +325,7 @@ function jimenez_area_pages() {
 		'work'          => array(
 			array( 'Paver patios in Swedesboro and Woolwich', 'Concrete pavers or natural stone on a compacted base with drainage, shaped to the house and the yard. A builder’s small patio can be enlarged or replaced.' ),
 			array( 'Outdoor living in Swedesboro and Woolwich', 'Outdoor kitchens, pergolas, seating walls and fire pits, planned together so the space works as one room.' ),
+			array( 'Fire pit installation in Swedesboro and Woolwich', 'A fire pit is open all around, so people sit in a circle, and it is a smaller job than an outdoor fireplace. We can build one into a new patio, often with a seating wall. See our <a href="/services/water-and-fire-features/">fire pits and outdoor fireplaces</a>.' ),
 			array( 'Pool decks in Swedesboro and Woolwich', 'Pavers, natural stone or travertine around the pool, pitched so water runs away from the pool and the house.' ),
 			array( 'Planting and lighting', 'Planting beds, lawn and low-voltage <a href="/services/landscape-lighting/">landscape lighting</a> to finish a new yard.' ),
 		),
@@ -332,6 +333,7 @@ function jimenez_area_pages() {
 		'before'        => array(
 			'Know which town you are in. Swedesboro is its own borough, so ask the borough, not Woolwich, about permits.',
 			'In Woolwich, the zoning code lets you draw a new patio, walkway or fence by hand on your original property survey for the application. Find your survey before you start.',
+			'Planning a fire pit? Ask your town’s fire official about the rules for backyard fires before you pick the spot.',
 			'If your neighborhood has a homeowners association, get its approval in writing before work starts.',
 			jimenez_ap_811(),
 		),
@@ -346,6 +348,7 @@ function jimenez_area_pages() {
 		'faq_h2'        => 'Swedesboro and Woolwich questions',
 		'faq'           => array(
 			array( 'Do you work in Swedesboro and Woolwich?', 'Yes. We take patio, outdoor living, pool deck and landscape design jobs in both.' ),
+			array( 'Do you install fire pits in Swedesboro and Woolwich?', 'Yes. We build fire pits on their own or as part of a new patio, often with a seating wall.' ),
 			array( 'What do I need for a patio permit in Woolwich?', 'Ask the Woolwich zoning officer. The township code lets you draw the new patio by hand on your original property survey, so have the survey ready.' ),
 			array( 'Is the estimate free?', 'Yes. The site visit and written quote are free, with no obligation.' ),
 			array( 'Who will I deal with?', 'Owner Vicente Jimenez. He’s on site for every job.' ),
