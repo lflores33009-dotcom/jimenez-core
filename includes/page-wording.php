@@ -54,17 +54,64 @@ function jimenez_page_wording() {
 			'builds paver patios, outdoor living spaces and pool decks in Swedesboro and Woolwich Township, Gloucester County.' => 'builds paver patios, fire pits, outdoor living spaces and pool decks in Swedesboro and Woolwich Township, Gloucester County.',
 			$pool => $ap_h3( $swed['work'][2][0], $swed['work'][2][1] ) . $pool,
 			$hoa  => "<!-- wp:list-item -->\n<li>{$swed['before'][2]}</li>\n<!-- /wp:list-item -->" . $hoa,
-			$perm => $faq( $swed['faq'][1][0], $swed['faq'][1][1] ) . $perm,
+			$perm => $faq( $swed['faq'][2][0], $swed['faq'][2][1] ) . $perm,
 		),
 	);
 }
 
-/** Search descriptions: page path => [ old, new ]. */
+/**
+ * 1.3.3: words from Search Console (Nov 22 to Dec 20, 2026), on the pages Google already shows for them.
+ * Runs after jimenez_page_wording(), so it works from either the 1.2.0 or the 1.3.1 text.
+ *
+ * @return array Same shape as jimenez_page_wording().
+ */
+function jimenez_search_wording() {
+	$area = jimenez_area_pages();
+	$glou = $area['service-areas/gloucester-county'];
+	$swed = $area['service-areas/swedesboro'];
+	$h3   = function ( $item ) {
+		return jimenez_ap_h( $item[0], 3 ) . jimenez_ap_p( $item[1] );
+	};
+	$faq  = function ( $item ) {
+		return "<!-- wp:details -->\n<details class=\"wp-block-details\"><summary>{$item[0]}</summary><!-- wp:paragraph -->\n<p>{$item[1]}</p>\n<!-- /wp:paragraph --></details>\n<!-- /wp:details -->\n\n";
+	};
+	$q    = "<!-- wp:details -->\n<details class=\"wp-block-details\"><summary>";
+	$free = $q . 'Is the estimate free in Gloucester County too?';
+	$pits = $q . 'Do you install fire pits in Swedesboro and Woolwich?';
+	$bed  = jimenez_ap_h( 'Planting and lighting', 3 );
+
+	return array(
+		'service-areas/gloucester-county' => array(
+			'is a patio contractor based in Bridgeton.' => 'is a patio contractor and installer based in Bridgeton.',
+			'">Paver patios and walkways</h3>'          => '">' . $glou['work'][0][0] . '</h3>',
+			$free                                       => $faq( $glou['faq'][1] ) . $free,
+		),
+		'service-areas/swedesboro'        => array(
+			'<h1 class="wp-block-heading">Paver patios and landscaping in <mark' => '<h1 class="wp-block-heading">Outdoor living and paver patios in <mark',
+			'Jimenez Scapez designs and builds paver patios, fire pits, outdoor living spaces and pool decks in Swedesboro and Woolwich Township, Gloucester County.' => $swed['lede'],
+			'Outdoor kitchens, pergolas, seating walls and fire pits, planned together so the space works as one room.' => $swed['work'][1][1],
+			$bed  => $h3( $swed['work'][4] ) . $bed,
+			$pits => $faq( $swed['faq'][1] ) . $pits,
+		),
+		'service-areas/bridgeton'         => array(
+			'">Paver patios in Bridgeton</h3>' => '">Paver installation and patios in Bridgeton</h3>',
+		),
+		'services/decks'                  => array(
+			'New composite decks, deck repair and refinishing</h2>' => 'New composite decks, deck repair and deck restoration</h2>',
+			'We do deck building in <a href="/service-areas/bridgeton/">Bridgeton</a> and across Cumberland, Salem and Gloucester counties.' => 'We build and repair decks in <a href="/service-areas/bridgeton/">Bridgeton</a> and across Cumberland, Salem and Gloucester counties, including <a href="/service-areas/swedesboro/">Swedesboro and Woolwich</a>, <a href="/service-areas/mullica-hill/">Mullica Hill</a> and Woodstown.',
+		),
+		'services/hardscaping'            => array(
+			'We also work across <a href="/service-areas/gloucester-county/">Gloucester County</a>.' => 'We are also a <a href="/service-areas/gloucester-county/">patio contractor in Gloucester County</a>.',
+		),
+	);
+}
+
+/** Search descriptions: page path => [ old or list of old, new ]. */
 function jimenez_page_descriptions() {
 	$area = jimenez_area_pages();
 	return array(
 		'service-areas/gloucester-county' => array( 'Paver patios, outdoor living, pool decks and landscape design across Gloucester County, NJ, from Mullica Hill to Washington Township. Free estimate.', $area['service-areas/gloucester-county']['desc'] ),
-		'service-areas/swedesboro'        => array( 'Paver patios, outdoor living and pool decks in Swedesboro and Woolwich Township, Gloucester County. Owner on every job. Free site visit and quote.', $area['service-areas/swedesboro']['desc'] ),
+		'service-areas/swedesboro'        => array( array( 'Paver patios, outdoor living and pool decks in Swedesboro and Woolwich Township, Gloucester County. Owner on every job. Free site visit and quote.', 'Paver patios, fire pits and pool decks in Swedesboro and Woolwich Township, Gloucester County. Owner on every job. Free site visit and quote.' ), $area['service-areas/swedesboro']['desc'] ),
 	);
 }
 
@@ -75,31 +122,33 @@ function jimenez_apply_page_wording() {
 	$changed = array();
 	// Saving a page again would strip its SVG icons, so filters stay off until every save is done.
 	kses_remove_filters();
-	foreach ( jimenez_page_wording() as $path => $pairs ) {
-		$page = '' === $path ? get_post( (int) get_option( 'page_on_front' ) ) : get_page_by_path( $path );
-		if ( ! $page || 'page' !== $page->post_type ) {
-			continue;
-		}
-		$content = $page->post_content;
-		$done    = 0;
-		foreach ( $pairs as $old => $new ) {
-			// Skip text that is gone, repeated, or already changed.
-			if ( 1 === substr_count( $content, $old ) && false === strpos( $content, $new ) ) {
-				$content = str_replace( $old, $new, $content );
-				$done++;
+	foreach ( array( jimenez_page_wording(), jimenez_search_wording() ) as $set ) {
+		foreach ( $set as $path => $pairs ) {
+			$page = '' === $path ? get_post( (int) get_option( 'page_on_front' ) ) : get_page_by_path( $path );
+			if ( ! $page || 'page' !== $page->post_type ) {
+				continue;
 			}
-		}
-		if ( $done ) {
-			wp_update_post( wp_slash( array( 'ID' => $page->ID, 'post_content' => $content ) ) );
-			$changed[] = ( '' === $path ? 'home' : $path ) . ": {$done} of " . count( $pairs ) . ' wording changes';
+			$content = $page->post_content;
+			$done    = 0;
+			foreach ( $pairs as $old => $new ) {
+				// Skip text that is gone, repeated, or already changed.
+				if ( 1 === substr_count( $content, $old ) && false === strpos( $content, $new ) ) {
+					$content = str_replace( $old, $new, $content );
+					$done++;
+				}
+			}
+			if ( $done ) {
+				wp_update_post( wp_slash( array( 'ID' => $page->ID, 'post_content' => $content ) ) );
+				$changed[] = ( '' === $path ? 'home' : $path ) . ": {$done} of " . count( $pairs ) . ' wording changes';
+			}
 		}
 	}
 
 	foreach ( jimenez_page_descriptions() as $path => $desc ) {
 		$page = get_page_by_path( $path );
-		if ( $page && $desc[0] === (string) get_post_meta( $page->ID, '_yoast_wpseo_metadesc', true ) ) {
+		if ( $page && in_array( (string) get_post_meta( $page->ID, '_yoast_wpseo_metadesc', true ), (array) $desc[0], true ) ) {
 			update_post_meta( $page->ID, '_yoast_wpseo_metadesc', $desc[1] );
-			if ( $desc[0] === $page->post_excerpt ) {
+			if ( in_array( $page->post_excerpt, (array) $desc[0], true ) ) {
 				wp_update_post( wp_slash( array( 'ID' => $page->ID, 'post_excerpt' => $desc[1] ) ) );
 			}
 			$changed[] = $path . ': search description';

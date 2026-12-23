@@ -50,6 +50,10 @@ Each lead records where the visitor first came from (for example `google / organ
 - County cards on the home page and Service areas are all links. Salem and Burlington have no page yet, so they lead to their card on Service areas, and from there to the form.
 - The words are in `includes/closing.php`. They apply only where the old closing is still on the page.
 
+## 1.3.3: words from Search Console
+- Search Console (Nov 22 to Dec 20, 2026) shows Google already tests the site for "patio installer", "patio contractor", outdoor living in Woolwich, and deck repair. The Gloucester County, Swedesboro and Woolwich, Decks, Hardscaping and Bridgeton pages now use those words. See `jimenez_search_wording()`.
+- `/about-2/`, an old address still in Google, goes to About.
+
 ## Releasing
 1. Raise `Version:` in `jimenez-core.php` and `JIMENEZ_CORE_VERSION` to the same new number.
 2. Commit and push to `main`. No tag is needed.

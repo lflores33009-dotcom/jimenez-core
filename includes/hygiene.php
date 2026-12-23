@@ -154,6 +154,10 @@ add_action( 'template_redirect', function () {                    // /2026/12/09
 		return;
 	}
 	$path = (string) wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+	if ( '/about-2' === untrailingslashit( $path ) ) { // An old copy of About that Google still shows.
+		wp_safe_redirect( home_url( '/about/' ), 301 );
+		exit;
+	}
 	if ( ! preg_match( '#^/\d{4}/\d{2}/\d{2}/([^/]+)/?$#', $path, $m ) ) {
 		return;
 	}
