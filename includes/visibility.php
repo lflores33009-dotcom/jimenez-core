@@ -315,9 +315,6 @@ add_action( 'parse_request', function ( $wp ) {
 		$lines[] = '';
 		$lines[] = 'New Jersey Home Improvement Contractor registration: ' . $b['hic'] . '. Insured.';
 	}
-	if ( ! empty( $b['njtc'] ) ) {
-		$lines[] = 'New Jersey Tree Care Business registration: NJTC #' . $b['njtc'] . '.';
-	}
 	if ( ! empty( $b['profile_url'] ) ) {
 		$lines[] = 'Google Business Profile: ' . $b['profile_url'];
 	}

@@ -54,10 +54,6 @@ Each lead records where the visitor first came from (for example `google / organ
 - Search Console (Nov 22 to Dec 20, 2026) shows Google already tests the site for "patio installer", "patio contractor", outdoor living in Woolwich, and deck repair. The Gloucester County, Swedesboro and Woolwich, Decks, Hardscaping and Bridgeton pages now use those words. See `jimenez_search_wording()`.
 - `/about-2/`, an old address still in Google, goes to About.
 
-## 1.3.4: tree removal
-- New page `/services/tree-removal/`, a card on Services, a section on the Bridgeton page, and "Tree removal" in the estimate form.
-- Settings > Jimenez Scapez has an NJTC number box. New Jersey requires the number on tree service advertising.
-
 ## Releasing
 1. Raise `Version:` in `jimenez-core.php` and `JIMENEZ_CORE_VERSION` to the same new number.
 2. Commit and push to `main`. No tag is needed.

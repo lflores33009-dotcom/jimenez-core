@@ -36,7 +36,6 @@ function jimenez_sanitize_business_settings( $input ) {
 		'review_url'  => $https( isset( $input['review_url'] ) ? $input['review_url'] : '' ),
 		'same_as'     => array_slice( array_values( array_unique( $same_as ) ), 0, 15 ),
 		'hic'         => substr( $hic, 0, 20 ),
-		'njtc'        => substr( preg_replace( '/[^0-9]/', '', isset( $input['njtc'] ) ? (string) $input['njtc'] : '' ), 0, 12 ),
 	);
 }
 
@@ -69,7 +68,7 @@ function jimenez_render_business_settings() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return;
 	}
-	$s       = wp_parse_args( (array) get_option( 'jimenez_business_settings', array() ), array( 'profile_url' => '', 'review_url' => '', 'same_as' => array(), 'hic' => '', 'njtc' => '' ) );
+	$s       = wp_parse_args( (array) get_option( 'jimenez_business_settings', array() ), array( 'profile_url' => '', 'review_url' => '', 'same_as' => array(), 'hic' => '' ) );
 	$review  = home_url( '/review' );
 	$checks  = array(
 		array( ! empty( $s['profile_url'] ), 'Google Business Profile link' ),
@@ -108,11 +107,6 @@ function jimenez_render_business_settings() {
 					<th scope="row"><label for="js-hic">NJ HIC number</label></th>
 					<td><input type="text" id="js-hic" class="regular-text" name="jimenez_business_settings[hic]" value="<?php echo esc_attr( $s['hic'] ); ?>" placeholder="13VH00000000">
 					<p class="description">Home Improvement Contractor registration. Shows in the footer and the AI summary.</p></td>
-				</tr>
-				<tr>
-					<th scope="row"><label for="js-njtc">NJTC number (tree work)</label></th>
-					<td><input type="text" id="js-njtc" class="regular-text" name="jimenez_business_settings[njtc]" value="<?php echo esc_attr( $s['njtc'] ); ?>">
-					<p class="description">NJ Board of Tree Experts business registration. New Jersey requires it on tree service advertising. Digits only. Shows in the footer and under the forms.</p></td>
 				</tr>
 			</table>
 			<?php submit_button( 'Save' ); ?>
