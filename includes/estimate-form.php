@@ -102,6 +102,7 @@ function jimenez_form_text( $lang ) {
 				'christmas-lights'         => 'Luces de Navidad',
 				'retaining-walls'          => 'Muros de contención',
 				'paver-driveways'          => 'Entradas de adoquín',
+				'tree-removal'             => 'Remoción de árboles',
 			),
 			'fields'    => array( 'name' => 'nombre', 'phone' => 'teléfono', 'email' => 'correo electrónico', 'town' => 'pueblo o ciudad', 'service' => 'servicio', 'photos' => 'fotos (JPG, PNG o WebP, 8 MB cada una, máximo 3)' ),
 		);
@@ -156,8 +157,12 @@ function jimenez_form_proof( $t, $lang ) {
 			$out .= '</figcaption></figure>';
 		}
 	}
-	if ( ! empty( $b['hic'] ) ) {
-		$out .= '<p class="js-credentials">' . esc_html( ( 'es' === $lang ? 'Asegurados · NJ HIC #' : 'Insured · NJ HIC #' ) . $b['hic'] ) . '</p>';
+	$numbers = array_filter( array(
+		empty( $b['hic'] ) ? '' : 'NJ HIC #' . $b['hic'],
+		empty( $b['njtc'] ) ? '' : 'NJTC #' . $b['njtc'],
+	) );
+	if ( $numbers ) {
+		$out .= '<p class="js-credentials">' . esc_html( ( 'es' === $lang ? 'Asegurados · ' : 'Insured · ' ) . implode( ' · ', $numbers ) ) . '</p>';
 	}
 	return $out;
 }

@@ -28,6 +28,7 @@ function jimenez_business() {
 		// Example: array( 'text' => 'Vicente rebuilt our patio...', 'name' => 'Maria G.', 'town' => 'Vineland' ).
 		'reviews'   => array(),
 		'hic'       => '', // NJ Home Improvement Contractor number. Shows in the footer once filled in.
+		'njtc'      => '', // NJ Tree Care Business registration (NJTC). State ads for tree work must show it.
 		'lead_to'   => 'jimenzlandscape21@gmail.com',
 		'locality'  => 'Bridgeton',
 		'region'    => 'NJ',
@@ -51,12 +52,13 @@ function jimenez_business() {
 			'christmas-lights'          => 'Christmas lights',
 			'retaining-walls'           => 'Retaining walls',
 			'paver-driveways'           => 'Paver driveways',
+			'tree-removal'              => 'Tree removal',
 		),
 	);
 	// Links and numbers the owner fills in under Settings > Jimenez Scapez (settings.php).
 	$saved = get_option( 'jimenez_business_settings', array() );
 	if ( is_array( $saved ) ) {
-		foreach ( array( 'profile_url', 'review_url', 'hic' ) as $key ) {
+		foreach ( array( 'profile_url', 'review_url', 'hic', 'njtc' ) as $key ) {
 			if ( ! empty( $saved[ $key ] ) ) {
 				$defaults[ $key ] = (string) $saved[ $key ];
 			}

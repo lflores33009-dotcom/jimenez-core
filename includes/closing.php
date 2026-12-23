@@ -41,6 +41,7 @@ function jimenez_closing_words( $path, $title ) {
 		'services/sod-aeration-overseeding' => array( 'Bring your lawn back with sod, aeration or overseeding', "Vicente comes to see the lawn and gives you the price in writing. {$free}", 'Bring back my lawn' ),
 		'services/sprinkler-installation'   => array( 'Put the hose away with a new sprinkler system', "Vicente walks the yard with you and gives you the price in writing. {$free}", 'Plan my sprinkler system' ),
 		'services/snow-removal'             => array( 'Get your snow removal lined up before the next storm', $snow, 'Get my snow removal quote' ),
+		'services/tree-removal'             => array( 'Have that tree looked at before it becomes a problem', "Vicente comes to see the tree and gives you the price in writing. {$free}", 'Get my tree removal quote' ),
 		'services/christmas-lights'         => array( 'Picture your home in Christmas lights', "Tell Vicente about the house. He'll call you back, set up a free visit and give you the price in writing.", 'Light up my home' ),
 		'service-areas'                     => array( 'Transform your yard anywhere in our four counties', $walk, 'Transform my yard' ),
 		'cost-guide'                        => array( 'Know the price before you transform your yard', "Vicente comes to see the job and gives you the price in writing before any work starts. {$free}", 'Get my price in writing' ),

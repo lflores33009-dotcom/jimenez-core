@@ -79,6 +79,11 @@ function jimenez_search_wording() {
 	$free = $q . 'Is the estimate free in Gloucester County too?';
 	$pits = $q . 'Do you install fire pits in Swedesboro and Woolwich?';
 	$bed  = jimenez_ap_h( 'Planting and lighting', 3 );
+	$brid = $area['service-areas/bridgeton'];
+	$spr  = jimenez_ap_h( 'Sprinklers and lighting', 3 );
+	// 1.3.4: the tree removal card on Services, just before Snow removal.
+	$snow = '<a class="js-card js-glass" href="/services/snow-removal/">';
+	$tree = '<a class="js-card js-glass" href="/services/tree-removal/"><span class="js-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 6 11h3l-4 6h14l-4-6h3z"/><path d="M12 17v4"/></svg></span><h3>Tree removal</h3><p>Dead, leaning or damaged trees, and trees standing where the new patio or wall will go.</p><span class="js-card-more">See the service</span></a>';
 
 	return array(
 		'service-areas/gloucester-county' => array(
@@ -95,6 +100,10 @@ function jimenez_search_wording() {
 		),
 		'service-areas/bridgeton'         => array(
 			'">Paver patios in Bridgeton</h3>' => '">Paver installation and patios in Bridgeton</h3>',
+			$spr                               => $h3( $brid['work'][3] ) . $spr,
+		),
+		'services'                        => array(
+			$snow => $tree . "\n" . $snow,
 		),
 		'services/decks'                  => array(
 			'New composite decks, deck repair and refinishing</h2>' => 'New composite decks, deck repair and deck restoration</h2>',
