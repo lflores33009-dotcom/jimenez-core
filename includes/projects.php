@@ -521,6 +521,10 @@ add_filter( 'render_block', function ( $html, $block ) {
 
 /* Page heroes take a matching project photo behind the glass, once the owner has one. */
 add_filter( 'render_block', function ( $html, $block ) {
+	// The Jimenez Scapez theme draws its own banner and drops this photo, so don't use one up there.
+	if ( function_exists( 'jimenez_theme_scene' ) ) {
+		return $html;
+	}
 	static $done = false;
 	if ( $done || 'core/group' !== $block['blockName'] || empty( $block['attrs']['className'] ) || ! preg_match( '/(^|\s)js-hero(\s|$)/', $block['attrs']['className'] ) || ! is_singular( 'page' ) ) {
 		return $html;

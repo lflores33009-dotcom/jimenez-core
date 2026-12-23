@@ -69,6 +69,9 @@ Heading, first paragraph, patio contractor section, decks card, two FAQs, search
 ## 1.3.8: South Jersey on the home page
 - The home page headline, intro, section headings, two FAQs, search title and description say South Jersey instead of Bridgeton. The Bridgeton page and the town lists are unchanged.
 
+## 1.3.9
+- A single project photo now shows in the page's photo spot. Before, the top banner reserved it and then didn't show it.
+
 ## Releasing
 1. Raise `Version:` in `jimenez-core.php` and `JIMENEZ_CORE_VERSION` to the same new number.
 2. Commit and push to `main`. No tag is needed.
