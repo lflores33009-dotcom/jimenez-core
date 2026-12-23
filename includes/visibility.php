@@ -152,6 +152,38 @@ function jimenez_page_hidden( $post_id ) {
 	return false;
 }
 
+/*
+ * A town x service page that is still waiting for its first project says little that the town page doesn't.
+ * Visitors go to the town page until then. 302, because the page comes back when a project is published.
+ * Editors still see it.
+ */
+add_action( 'template_redirect', function () {
+	if ( ! is_page() || is_preview() || current_user_can( 'edit_pages' ) ) {
+		return;
+	}
+	$id     = get_queried_object_id();
+	$parent = (int) wp_get_post_parent_id( $id );
+	if ( $parent && 'publish' === get_post_status( $parent ) && jimenez_page_is_gated( $id ) ) {
+		wp_safe_redirect( get_permalink( $parent ), 302 );
+		exit;
+	}
+} );
+
+/* Links to a waiting page lead straight to its town page, or to the form when the reader is already there. */
+add_filter( 'the_content', function ( $content ) {
+	if ( is_admin() || current_user_can( 'edit_pages' ) || false === strpos( $content, '/service-areas/' ) ) {
+		return $content;
+	}
+	$current = (int) get_queried_object_id();
+	return preg_replace_callback( '#href="(?:' . preg_quote( untrailingslashit( home_url() ), '#' ) . ')?/(service-areas/[a-z0-9-]+/[a-z0-9-]+)/?"#', function ( $m ) use ( $current ) {
+		$page = get_page_by_path( $m[1] );
+		if ( ! $page || ! $page->post_parent || 'publish' !== get_post_status( $page->post_parent ) || ! jimenez_page_is_gated( $page->ID ) ) {
+			return $m[0];
+		}
+		return 'href="' . ( (int) $page->post_parent === $current ? '#estimate' : esc_url( get_permalink( $page->post_parent ) ) ) . '"';
+	}, $content );
+}, 20 );
+
 /** IDs of published pages that sit under a hidden page. */
 function jimenez_hidden_child_page_ids() {
 	static $ids = null;

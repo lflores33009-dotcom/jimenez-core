@@ -139,6 +139,35 @@ function jimenez_home_wording() {
 	);
 }
 
+/** Links into pages that had few or none from inside other pages (page path => old => new). */
+function jimenez_link_wording() {
+	return array(
+		''                                => array(
+			'the person who designed it makes the call.</p>' => 'the person who designed it makes the call. <a href="/about/">About Jimenez Scapez</a>.</p>',
+			"<h2 class=\"wp-block-heading\">Common questions</h2>\n<!-- /wp:heading -->" => "<h2 class=\"wp-block-heading\">Common questions</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>More answers are on our <a href=\"/faq/\">questions page</a>.</p>\n<!-- /wp:paragraph -->",
+			'Read about our <a href="/services/hardscaping/">paver patios and hardscaping</a>' => 'Read about <a href="/services/paver-patios/">paver patio installation</a> and <a href="/services/hardscaping/">hardscaping</a>',
+		),
+		'services/hardscaping'            => array(
+			'in the shape, color and pattern you pick.</span></li>' => 'in the shape, color and pattern you pick. <a href="/services/paver-patios/">See paver patios</a>.</span></li>',
+		),
+		'services/landscape-design'       => array(
+			'and the owner is on site while we build. If something' => 'and <a href="/about/">the owner is on site</a> while we build. If something',
+		),
+		'services/outdoor-living'         => array(
+			'and each piece has room.</p>' => 'and each piece has room. On a sloped yard, a <a href="/services/retaining-walls/">retaining wall</a> can level the space first.</p>',
+		),
+		'service-areas/gloucester-county' => array(
+			'that tie a patio to the house and the yard.</p>' => 'that tie a patio to the house and the yard. See <a href="/services/paver-patios/">how we build paver patios</a>.</p>',
+		),
+		'service-areas/bridgeton'         => array(
+			'plus walkways, steps and <a href="/services/retaining-walls/">retaining walls</a>.</p>' => 'plus walkways, steps and <a href="/services/retaining-walls/">retaining walls</a>. See <a href="/services/paver-patios/">paver patios</a>.</p>',
+		),
+		'cost-guide'                      => array(
+			'<a href="/services/hardscaping/">Paver patios and hardscaping</a>' => '<a href="/services/paver-patios/">Paver patios</a> · <a href="/services/hardscaping/">Hardscaping</a>',
+		),
+	);
+}
+
 /** 1.3.6 home search title and description. Only the known old text is replaced. */
 function jimenez_home_search_text() {
 	$page = get_post( (int) get_option( 'page_on_front' ) );
@@ -175,6 +204,17 @@ function jimenez_page_descriptions() {
 	);
 }
 
+/** True if a heading that $new would add is already on the page, so the section is there. */
+function jimenez_has_new_heading( $content, $old, $new ) {
+	preg_match_all( '#<h2 class="wp-block-heading">[^<]+</h2>#', $new, $m );
+	foreach ( $m[0] as $heading ) {
+		if ( false === strpos( $old, $heading ) && false !== strpos( $content, $heading ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
 /**
  * @return string[] What changed, and any text that was not found, for the tests.
  */
@@ -182,7 +222,7 @@ function jimenez_apply_page_wording() {
 	$changed = array();
 	// Saving a page again would strip its SVG icons, so filters stay off until every save is done.
 	kses_remove_filters();
-	foreach ( array( jimenez_page_wording(), jimenez_search_wording(), jimenez_home_wording() ) as $set ) {
+	foreach ( array( jimenez_page_wording(), jimenez_search_wording(), jimenez_home_wording(), jimenez_link_wording() ) as $set ) {
 		foreach ( $set as $path => $pairs ) {
 			$page = '' === $path ? get_post( (int) get_option( 'page_on_front' ) ) : get_page_by_path( $path );
 			if ( ! $page || 'page' !== $page->post_type ) {
@@ -192,7 +232,7 @@ function jimenez_apply_page_wording() {
 			$done    = 0;
 			foreach ( $pairs as $old => $new ) {
 				// Skip text that is gone, repeated, or already changed.
-				if ( 1 === substr_count( $content, $old ) && false === strpos( $content, $new ) ) {
+				if ( 1 === substr_count( $content, $old ) && false === strpos( $content, $new ) && ! jimenez_has_new_heading( $content, $old, $new ) ) {
 					$content = str_replace( $old, $new, $content );
 					$done++;
 				}

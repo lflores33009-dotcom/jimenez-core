@@ -54,6 +54,10 @@ Each lead records where the visitor first came from (for example `google / organ
 - Search Console (Nov 22 to Dec 20, 2026) shows Google already tests the site for "patio installer", "patio contractor", outdoor living in Woolwich, and deck repair. The Gloucester County, Swedesboro and Woolwich, Decks, Hardscaping and Bridgeton pages now use those words. See `jimenez_search_wording()`.
 - `/about-2/`, an old address still in Google, goes to About.
 
+## 1.3.7: paver patio page
+
+New /services/paver-patios/. Town x service pages with no project yet send visitors to the town page. More links to About, FAQ, retaining walls and driveways. Yard photo wording on the form.
+
 ## 1.3.6: home page search words
 
 Heading, first paragraph, patio contractor section, decks card, two FAQs, search title and description. Changes apply only where the old text is still there.

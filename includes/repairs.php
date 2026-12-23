@@ -34,7 +34,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'JIMENEZ_REPAIRS_LEVEL', '1.3.6' );
+define( 'JIMENEZ_REPAIRS_LEVEL', '1.3.7' );
 
 /**
  * Search title and description each page should have, and the text that marks the old wrong value.
@@ -153,6 +153,7 @@ function jimenez_fix_site_name() {
  */
 function jimenez_short_titles() {
 	return array(
+		'services/hardscaping'              => array( 'Paver Patios & Hardscaping in South Jersey | Jimenez Scapez', 'Hardscaping Contractor in South Jersey | Jimenez Scapez' ),
 		'blog'                              => array( 'Blog: Landscaping, Hardscaping and Snow Removal in South Jersey | Jimenez Scapez', 'Landscaping & Hardscaping Answers | Jimenez Scapez' ),
 		'service-areas/swedesboro'          => array( array( 'Paver Patios & Landscaping in Swedesboro & Woolwich, NJ | Jimenez Scapez', 'Paver Patios in Swedesboro & Woolwich, NJ | Jimenez Scapez' ), 'Outdoor Living & Patios in Woolwich & Swedesboro, NJ' ),
 		'service-areas/washington-township' => array( 'Paver Patios & Landscaping in Washington Township, NJ | Jimenez Scapez', 'Paver Patios, Washington Township NJ | Jimenez Scapez' ),

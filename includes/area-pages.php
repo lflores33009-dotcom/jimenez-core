@@ -556,6 +556,57 @@ function jimenez_area_pages() {
 		),
 	);
 
+	$pages['services/paver-patios'] = array(
+		'parent'        => 'services',
+		'title'         => 'Paver patios',
+		'form_service'  => 'hardscaping',
+		'seo_title'     => 'Paver Patio Installers in South Jersey | Jimenez Scapez',
+		'desc'          => 'Paver patio installation in Bridgeton, Vineland and Gloucester County, NJ. Concrete pavers or natural stone. Free site visit and written quote.',
+		'eyebrow'       => 'Paver patios',
+		'h1'            => array( '', 'Paver patio', ' installation in South Jersey' ),
+		'lede'          => 'We’re a patio contractor based in Bridgeton. We design and build paver patios in Bridgeton, Vineland, Gloucester County and across South Jersey. The owner is on site for every job.',
+		'about_eyebrow' => 'How it’s built',
+		'about_h2'      => 'How is a paver patio built to last?',
+		'about'         => array(
+			'A paver patio is built in layers. Under the pavers sits a bed of sand, and under that a compacted gravel base. An edge restraint holds the outside pavers in place, and sand swept into the joints locks them together.',
+			'The surface is pitched so rain runs away from the house. In a South Jersey winter, water that stays under a patio freezes, expands and pushes pavers out of line, so base and drainage matter as much as the stone on top.',
+		),
+		'photo'         => 'Photo: a paver patio you built',
+		'work_eyebrow'  => 'Plan it',
+		'work_h2'       => 'Choosing your patio',
+		'work'          => array(
+			array( 'What size should a patio be?', 'Start with what goes on it. As a rough guide, a table and four chairs need about 10 by 10 feet. A grill, a dining table and a place to sit need noticeably more room.' ),
+			array( 'Pavers or natural stone?', 'Concrete pavers come in many shapes and colors, and a damaged one can be swapped out. Natural stone and travertine have their own look and feel.' ),
+			array( 'Replacing an old patio', 'We can take out an old concrete patio or walk first. Removal adds a step to the job and changes the price.' ),
+			array( 'Walls, steps and walkways', 'A sloped yard may need a <a href="/services/retaining-walls/">retaining wall</a> or steps. We can carry the same pavers into a walkway or a <a href="/services/paver-driveways/">paver driveway</a>.' ),
+			array( 'Room to add on', 'Tell us if you want a <a href="/services/water-and-fire-features/">fire pit</a>, seating wall or <a href="/services/outdoor-living/">outdoor kitchen</a> later, so the patio is planned with space for it.' ),
+		),
+		'before_h2'     => 'Before you build a paver patio',
+		'before'        => array(
+			'Ask your town’s zoning office whether your patio needs a zoning permit, and whether pavers count toward how much of your lot can be covered.',
+			'If your neighborhood has a homeowners association, get its approval in writing.',
+			jimenez_ap_811(),
+		),
+		'near_eyebrow'  => 'Where we build',
+		'near_h2'       => 'Paver patios near you',
+		'near'          => array(
+			'Bridgeton'               => '/service-areas/bridgeton/',
+			'Vineland'                => '/service-areas/vineland/',
+			'Gloucester County'       => '/service-areas/gloucester-county/',
+			'Mullica Hill'            => '/service-areas/mullica-hill/',
+			'Washington Township'     => '/service-areas/washington-township/',
+			'Swedesboro and Woolwich' => '/service-areas/swedesboro/',
+		),
+		'cards_h2'      => 'More of what we do',
+		'faq_h2'        => 'Paver patio questions',
+		'faq'           => array(
+			array( 'How much does a paver patio cost?', 'It depends on the size, the paver or stone, any old patio to remove, the slope and how easily equipment can reach the spot. We give you a written price after a free site visit. Our <a href="/cost-guide/">cost guide</a> explains each one.' ),
+			array( 'How long does a patio take to build?', 'It depends on the size, the ground and the weather. We talk through timing when we visit.' ),
+			array( 'Is the site visit free?', 'Yes. The visit and written quote are free, with no obligation.' ),
+			array( '¿Hablan español?', 'Sí. Our team works in English and Spanish.' ),
+		),
+	);
+
 	return $pages;
 }
 

@@ -70,7 +70,7 @@ function jimenez_form_text( $lang ) {
 			'choose'    => 'Elija un servicio',
 			'other'     => 'Otra cosa',
 			'town'      => 'Pueblo o ciudad',
-			'more'      => 'Agregar detalles o fotos',
+			'more'      => 'Envíe una foto de su jardín o agregue detalles',
 			'optional'  => '(opcional)',
 			'email'     => 'Correo electrónico',
 			'address'   => 'Dirección de la propiedad',
@@ -113,7 +113,7 @@ function jimenez_form_text( $lang ) {
 		'choose'    => 'Choose a service',
 		'other'     => 'Something else',
 		'town'      => 'Town',
-		'more'      => 'Add details or photos',
+		'more'      => 'Send a photo of your yard or add details',
 		'optional'  => '(optional)',
 		'email'     => 'Email',
 		'address'   => 'Property address',
@@ -214,7 +214,7 @@ add_shortcode( 'jimenez_estimate_form', function ( $atts ) {
 		<div class="js-field"><label for="<?php echo esc_attr( $id( 'town' ) ); ?>"><?php echo esc_html( $t['town'] ); ?></label><input id="<?php echo esc_attr( $id( 'town' ) ); ?>" name="town" type="text" autocomplete="address-level2" required maxlength="80"<?php echo $bad( 'town' ); ?>></div>
 
 		<details class="js-more is-wide"<?php echo $open_details; ?>>
-			<summary><?php echo esc_html( $t['more'] ); ?> <span class="js-optional"><?php echo esc_html( $t['optional'] ); ?></span></summary>
+			<summary><span><?php echo esc_html( $t['more'] ); ?> <span class="js-optional"><?php echo esc_html( $t['optional'] ); ?></span></span></summary>
 			<div class="js-more-fields">
 				<div class="js-field"><label for="<?php echo esc_attr( $id( 'email' ) ); ?>"><?php echo esc_html( $t['email'] ); ?></label><input id="<?php echo esc_attr( $id( 'email' ) ); ?>" name="email" type="email" autocomplete="email" maxlength="120"<?php echo $bad( 'email' ); ?>></div>
 				<div class="js-field"><label for="<?php echo esc_attr( $id( 'address' ) ); ?>"><?php echo esc_html( $t['address'] ); ?></label><input id="<?php echo esc_attr( $id( 'address' ) ); ?>" name="address" type="text" autocomplete="street-address" maxlength="200"></div>

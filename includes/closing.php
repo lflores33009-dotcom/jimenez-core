@@ -29,6 +29,7 @@ function jimenez_closing_words( $path, $title ) {
 	$pages = array(
 		''                                  => array( 'Transform your South Jersey backyard', $walk, 'Transform my backyard' ),
 		'services/hardscaping'              => array( 'Transform your backyard with a new paver patio', $walk, 'Transform my backyard' ),
+		'services/paver-patios'             => array( 'Picture your backyard with a new paver patio', $walk, 'Transform my backyard' ),
 		'services/retaining-walls'          => array( 'Turn a sloped yard into usable space with a retaining wall', "We come to see the slope and give you the price in writing. {$free}", 'Plan my retaining wall' ),
 		'services/paver-driveways'          => array( 'Come home to a new paver driveway', "We come to see the driveway and give you the price in writing. {$free}", 'Upgrade my driveway' ),
 		'services/outdoor-living'           => array( 'See what your backyard could look like with an outdoor kitchen', "We walk the yard with you and plan the kitchen, seating and lighting as one space. You get the price in writing. {$free}", 'Transform my backyard' ),
