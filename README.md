@@ -54,6 +54,10 @@ Each lead records where the visitor first came from (for example `google / organ
 - Search Console (Nov 22 to Dec 20, 2026) shows Google already tests the site for "patio installer", "patio contractor", outdoor living in Woolwich, and deck repair. The Gloucester County, Swedesboro and Woolwich, Decks, Hardscaping and Bridgeton pages now use those words. See `jimenez_search_wording()`.
 - `/about-2/`, an old address still in Google, goes to About.
 
+## 1.3.6: home page search words
+
+Heading, first paragraph, patio contractor section, decks card, two FAQs, search title and description. Changes apply only where the old text is still there.
+
 ## 1.3.5: "we"
 - Pages, search descriptions, the form, its emails and the Spanish page say "we" instead of the owner's first name (`we-voice.php`). His name stays on About and the blog byline.
 - 1.3.4 (tree removal) was never released.
