@@ -66,6 +66,9 @@ Heading, first paragraph, patio contractor section, decks card, two FAQs, search
 - Pages, search descriptions, the form, its emails and the Spanish page say "we" instead of the owner's first name (`we-voice.php`). His name stays on About and the blog byline.
 - 1.3.4 (tree removal) was never released.
 
+## 1.3.8: South Jersey on the home page
+- The home page headline, intro, section headings, two FAQs, search title and description say South Jersey instead of Bridgeton. The Bridgeton page and the town lists are unchanged.
+
 ## Releasing
 1. Raise `Version:` in `jimenez-core.php` and `JIMENEZ_CORE_VERSION` to the same new number.
 2. Commit and push to `main`. No tag is needed.

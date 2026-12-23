@@ -120,7 +120,7 @@ function jimenez_home_wording() {
 	$how   = "<!-- wp:group {\"align\":\"full\",\"className\":\"js-section is-dark\",\"layout\":{\"type\":\"constrained\"}} -->\n<div class=\"wp-block-group alignfull js-section is-dark\"><!-- wp:paragraph {\"className\":\"js-eyebrow\"} -->\n<p class=\"js-eyebrow\">How it works</p>";
 	$patio = "<!-- wp:group {\"align\":\"full\",\"className\":\"js-section is-stone\",\"layout\":{\"type\":\"constrained\"}} -->\n<div class=\"wp-block-group alignfull js-section is-stone\">"
 		. "<!-- wp:paragraph {\"className\":\"js-eyebrow\"} -->\n<p class=\"js-eyebrow\">Paver patios</p>\n<!-- /wp:paragraph -->\n\n"
-		. "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Patio contractor for Bridgeton and Gloucester County</h2>\n<!-- /wp:heading -->\n\n"
+		. "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Patio contractor in South Jersey</h2>\n<!-- /wp:heading -->\n\n"
 		. "<!-- wp:paragraph {\"className\":\"js-lede\"} -->\n<p class=\"js-lede\">We install paver and natural stone patios, walkways, steps and retaining walls. We visit the yard, draw the layout and give you the price in writing before work starts.</p>\n<!-- /wp:paragraph -->\n\n"
 		. "<!-- wp:paragraph -->\n<p>Read about our <a href=\"/services/hardscaping/\">paver patios and hardscaping</a>, or see our work as a <a href=\"/service-areas/gloucester-county/\">patio contractor in Gloucester County</a>.</p>\n<!-- /wp:paragraph -->\n\n"
 		. "<!-- wp:buttons -->\n<div class=\"wp-block-buttons\"><!-- wp:button -->\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"#estimate\">Transform my backyard</a></div>\n<!-- /wp:button --></div>\n<!-- /wp:buttons --></div>\n<!-- /wp:group -->\n\n";
@@ -128,13 +128,35 @@ function jimenez_home_wording() {
 
 	return array(
 		'' => array(
-			'>Landscape design</mark> and hardscaping in Bridgeton and South Jersey</h1>' => '>Landscaping,</mark> patios and hardscaping in Bridgeton and South Jersey</h1>',
-			'Patios, decks, planting, lighting and outdoor living for homes across Cumberland, Salem, Gloucester and Burlington counties. We design your yard, and the owner is on site while we build it.' => "We're a landscaping and hardscaping contractor based in Bridgeton, NJ. We design and build patios, decks, planting and outdoor living across Cumberland, Salem, Gloucester and Burlington counties. The owner is on site while we build.",
+			'>Landscape design</mark> and hardscaping in Bridgeton and South Jersey</h1>' => '>Landscaping,</mark> patios and hardscaping in South Jersey</h1>',
+			'Patios, decks, planting, lighting and outdoor living for homes across Cumberland, Salem, Gloucester and Burlington counties. We design your yard, and the owner is on site while we build it.' => "We're a landscaping and hardscaping contractor serving South Jersey. We design and build patios, decks, planting and outdoor living across Cumberland, Salem, Gloucester and Burlington counties. The owner is on site while we build.",
 			'<h3>Decks</h3><p>New composite decks, plus repairs, refinishing, railings and stairs.</p>' => "<h3>Decks and deck repair</h3><p>We repair boards, railings and stairs, and build new composite decks. Tell us what's loose or worn and we'll come look at it.</p>",
 			$how   => $patio . $how,
-			$areas => $faq( 'Do you install pavers in Bridgeton?', 'Yes. <a href="/service-areas/bridgeton/">Bridgeton</a> is our home base. We install paver patios, walkways and driveways here and across Cumberland County.' )
+			$areas => $faq( 'Do you install pavers across South Jersey?', 'Yes. We install paver patios, walkways and driveways across Cumberland, Salem, Gloucester and Burlington counties. See <a href="/service-areas/">the towns we serve</a>.' )
 				. $faq( 'How much does a paver patio cost?', 'It depends on the size, the ground, access and materials, so we price it in writing after a free visit. Our <a href="/cost-guide/">cost guide</a> explains what moves the price.' )
 				. $areas,
+		),
+	);
+}
+
+/**
+ * 1.3.8: the home page speaks to all of South Jersey, not one town. The Bridgeton page covers Bridgeton.
+ * Runs first: jimenez_home_wording() writes the new text, so the old text has to be gone before it looks.
+ *
+ * @return array Same shape as jimenez_page_wording().
+ */
+function jimenez_home_region_wording() {
+	return array(
+		'' => array(
+			'">Landscape design and build · Bridgeton, NJ</p>' => '">Landscape design and build · South Jersey</p>',
+			' patios and hardscaping in Bridgeton and South Jersey</h1>' => ' patios and hardscaping in South Jersey</h1>',
+			'and hardscaping contractor based in Bridgeton, NJ. We design' => 'and hardscaping contractor serving South Jersey. We design',
+			'>Twelve services, one team from Bridgeton</h2>' => '>Twelve services, one South Jersey team</h2>',
+			'>Patio contractor for Bridgeton and Gloucester County</h2>' => '>Patio contractor in South Jersey</h2>',
+			'>Based in Bridgeton, working across four counties</h2>' => '>Working across four South Jersey counties</h2>',
+			'<summary>Do you install pavers in Bridgeton?</summary>' => '<summary>Do you install pavers across South Jersey?</summary>',
+			'<p>Yes. <a href="/service-areas/bridgeton/">Bridgeton</a> is our home base. We install paver patios, walkways and driveways here and across Cumberland County.</p>' => '<p>Yes. We install paver patios, walkways and driveways across Cumberland, Salem, Gloucester and Burlington counties. See <a href="/service-areas/">the towns we serve</a>.</p>',
+			"<p>We're based in Bridgeton and work across Cumberland, Salem, Gloucester and Burlington counties in New Jersey.</p>" => '<p>We work across Cumberland, Salem, Gloucester and Burlington counties in South Jersey.</p>',
 		),
 	);
 }
@@ -168,27 +190,31 @@ function jimenez_link_wording() {
 	);
 }
 
-/** 1.3.6 home search title and description. Only the known old text is replaced. */
+/** Home search title and description. Only the known old text is replaced. */
 function jimenez_home_search_text() {
 	$page = get_post( (int) get_option( 'page_on_front' ) );
 	if ( ! $page || 'page' !== $page->post_type ) {
 		return array();
 	}
 	$changed = array();
-	$title   = 'Landscaping & Paver Patios Bridgeton NJ | Jimenez Scapez';
-	$desc    = 'Landscaping in Bridgeton, NJ, plus paver patios, decks and outdoor living across South Jersey. The owner is on site. Get a free written quote.';
+	$title   = 'Landscaping & Paver Patios South Jersey | Jimenez Scapez';
+	$desc    = 'Landscaping, paver patios, decks and outdoor living across South Jersey. The owner is on site while we build. Free site visit and written quote.';
+	$old_titles = array( 'Landscaping & Hardscaping in Bridgeton, NJ | Jimenez Scapez', 'Landscaping & Paver Patios Bridgeton NJ | Jimenez Scapez' );
 	foreach ( array( '_yoast_wpseo_title', '_jimenez_seo_title' ) as $key ) {
-		if ( 'Landscaping & Hardscaping in Bridgeton, NJ | Jimenez Scapez' === (string) get_post_meta( $page->ID, $key, true ) ) {
+		if ( in_array( (string) get_post_meta( $page->ID, $key, true ), $old_titles, true ) ) {
 			update_post_meta( $page->ID, $key, wp_slash( $title ) );
 			$changed['title'] = 'home: search title';
 		}
 	}
-	$old = 'Landscape design and hardscaping in Bridgeton, NJ. We design your yard, and the owner is on site while we build it. Free written quote. Hablamos español.';
-	if ( (string) get_post_meta( $page->ID, '_yoast_wpseo_metadesc', true ) === $old ) {
+	$old = array(
+		'Landscape design and hardscaping in Bridgeton, NJ. We design your yard, and the owner is on site while we build it. Free written quote. Hablamos español.',
+		'Landscaping in Bridgeton, NJ, plus paver patios, decks and outdoor living across South Jersey. The owner is on site. Get a free written quote.',
+	);
+	if ( in_array( (string) get_post_meta( $page->ID, '_yoast_wpseo_metadesc', true ), $old, true ) ) {
 		update_post_meta( $page->ID, '_yoast_wpseo_metadesc', $desc );
 		$changed['desc'] = 'home: search description';
 	}
-	if ( $page->post_excerpt === $old ) {
+	if ( in_array( $page->post_excerpt, $old, true ) ) {
 		wp_update_post( wp_slash( array( 'ID' => $page->ID, 'post_excerpt' => $desc ) ) );
 		$changed['excerpt'] = 'home: excerpt';
 	}
@@ -222,7 +248,7 @@ function jimenez_apply_page_wording() {
 	$changed = array();
 	// Saving a page again would strip its SVG icons, so filters stay off until every save is done.
 	kses_remove_filters();
-	foreach ( array( jimenez_page_wording(), jimenez_search_wording(), jimenez_home_wording(), jimenez_link_wording() ) as $set ) {
+	foreach ( array( jimenez_home_region_wording(), jimenez_page_wording(), jimenez_search_wording(), jimenez_home_wording(), jimenez_link_wording() ) as $set ) {
 		foreach ( $set as $path => $pairs ) {
 			$page = '' === $path ? get_post( (int) get_option( 'page_on_front' ) ) : get_page_by_path( $path );
 			if ( ! $page || 'page' !== $page->post_type ) {

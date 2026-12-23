@@ -34,7 +34,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'JIMENEZ_REPAIRS_LEVEL', '1.3.7' );
+define( 'JIMENEZ_REPAIRS_LEVEL', '1.3.8' );
 
 /**
  * Search title and description each page should have, and the text that marks the old wrong value.
