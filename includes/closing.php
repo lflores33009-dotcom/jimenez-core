@@ -22,28 +22,28 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function jimenez_closing_words( $path, $title ) {
 	$free = 'The visit is free, with no obligation.';
-	$walk = "Vicente walks the yard with you, hears how you want to use it, and gives you the price in writing. {$free}";
-	$snow = "Tell Vicente if it's a home or a business and what needs clearing. He'll call you back, and the quote is free.";
-	$plan = "Vicente walks the yard with you, then we draw up the plan: layout, materials and plants. You get the price in writing before any work starts. {$free}";
+	$walk = "We walk the yard with you, hear how you want to use it, and give you the price in writing. {$free}";
+	$snow = "Tell us if it's a home or a business and what needs clearing. We'll call you back, and the quote is free.";
+	$plan = "We walk the yard with you, then draw up the plan: layout, materials and plants. You get the price in writing before any work starts. {$free}";
 
 	$pages = array(
 		''                                  => array( 'Transform your South Jersey backyard', $walk, 'Transform my backyard' ),
 		'services/hardscaping'              => array( 'Transform your backyard with a new paver patio', $walk, 'Transform my backyard' ),
-		'services/retaining-walls'          => array( 'Turn a sloped yard into usable space with a retaining wall', "Vicente comes to see the slope and gives you the price in writing. {$free}", 'Plan my retaining wall' ),
-		'services/paver-driveways'          => array( 'Come home to a new paver driveway', "Vicente comes to see the driveway and gives you the price in writing. {$free}", 'Upgrade my driveway' ),
-		'services/outdoor-living'           => array( 'See what your backyard could look like with an outdoor kitchen', "Vicente walks the yard with you and plans the kitchen, seating and lighting as one space. You get the price in writing. {$free}", 'Transform my backyard' ),
-		'services/pool-decking'             => array( 'Transform your backyard with a new pool deck', "Vicente comes to see the pool and gives you the price in writing. {$free}", 'Transform my pool area' ),
+		'services/retaining-walls'          => array( 'Turn a sloped yard into usable space with a retaining wall', "We come to see the slope and give you the price in writing. {$free}", 'Plan my retaining wall' ),
+		'services/paver-driveways'          => array( 'Come home to a new paver driveway', "We come to see the driveway and give you the price in writing. {$free}", 'Upgrade my driveway' ),
+		'services/outdoor-living'           => array( 'See what your backyard could look like with an outdoor kitchen', "We walk the yard with you and plan the kitchen, seating and lighting as one space. You get the price in writing. {$free}", 'Transform my backyard' ),
+		'services/pool-decking'             => array( 'Transform your backyard with a new pool deck', "We come to see the pool and give you the price in writing. {$free}", 'Transform my pool area' ),
 		'services/decks'                    => array( 'Transform your backyard with a composite deck', $walk, 'Start my new deck' ),
 		'services/landscape-design'         => array( 'See what your yard could look like with a landscape design', $plan, 'See what my yard could be' ),
 		'services/landscaping'              => array( 'Transform your yard with new landscaping', $walk, 'Transform my yard' ),
-		'services/landscape-lighting'       => array( 'See your home after dark with landscape lighting', "Vicente walks the yard with you, talks through where the lights go, and gives you the price in writing. {$free}", 'Light up my yard' ),
+		'services/landscape-lighting'       => array( 'See your home after dark with landscape lighting', "We walk the yard with you, talk through where the lights go, and give you the price in writing. {$free}", 'Light up my yard' ),
 		'services/water-and-fire-features'  => array( 'Picture your backyard with a fire pit or water feature', $walk, 'Transform my backyard' ),
-		'services/sod-aeration-overseeding' => array( 'Bring your lawn back with sod, aeration or overseeding', "Vicente comes to see the lawn and gives you the price in writing. {$free}", 'Bring back my lawn' ),
-		'services/sprinkler-installation'   => array( 'Put the hose away with a new sprinkler system', "Vicente walks the yard with you and gives you the price in writing. {$free}", 'Plan my sprinkler system' ),
+		'services/sod-aeration-overseeding' => array( 'Bring your lawn back with sod, aeration or overseeding', "We come to see the lawn and give you the price in writing. {$free}", 'Bring back my lawn' ),
+		'services/sprinkler-installation'   => array( 'Put the hose away with a new sprinkler system', "We walk the yard with you and give you the price in writing. {$free}", 'Plan my sprinkler system' ),
 		'services/snow-removal'             => array( 'Get your snow removal lined up before the next storm', $snow, 'Get my snow removal quote' ),
-		'services/christmas-lights'         => array( 'Picture your home in Christmas lights', "Tell Vicente about the house. He'll call you back, set up a free visit and give you the price in writing.", 'Light up my home' ),
+		'services/christmas-lights'         => array( 'Picture your home in Christmas lights', "Tell us about the house. We'll call you back, set up a free visit and give you the price in writing.", 'Light up my home' ),
 		'service-areas'                     => array( 'Transform your yard anywhere in our four counties', $walk, 'Transform my yard' ),
-		'cost-guide'                        => array( 'Know the price before you transform your yard', "Vicente comes to see the job and gives you the price in writing before any work starts. {$free}", 'Get my price in writing' ),
+		'cost-guide'                        => array( 'Know the price before you transform your yard', "We come to see the job and give you the price in writing before any work starts. {$free}", 'Get my price in writing' ),
 		'faq'                               => array( 'Ready to transform your backyard?', $walk, 'Transform my backyard' ),
 		'projects'                          => array( null, null, 'Transform my backyard' ),
 	);
@@ -90,7 +90,7 @@ function jimenez_new_closing( $content, $words ) {
 	$swap  = array( '#(estimate">)Get my free estimate(</a>)#' => $button );
 	if ( null !== $heading ) {
 		$swap['#(^<h2 class="wp-block-heading">)(?:Ready to plan your yard\?|Ready to get started\?|Request your free [^<]+ estimate)(</h2>)#'] = $heading;
-		$swap['#(<p class="js-lede">)(?:Call Vicente, or send the form and he(?:\'|’)ll call you back\.|Send the short form or call Vicente\. He(?:\'|’)ll come out to see the job in [^<.]+\.)(</p>)#u'] = $text;
+		$swap['#(<p class="js-lede">)(?:Call us, or send the form and we(?:\'|’)ll call you back\.|Send the short form or call us\. We(?:\'|’)ll come out to see the job in [^<.]+\.)(</p>)#u'] = $text;
 	}
 	foreach ( $swap as $find => $new ) {
 		$end = preg_replace_callback( $find, function ( $m ) use ( $new ) {

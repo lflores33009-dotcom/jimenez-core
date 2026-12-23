@@ -185,7 +185,7 @@ add_filter( 'wpseo_metadesc', function ( $desc ) {
 		return $desc;
 	}
 	if ( is_home() && ! is_front_page() ) {
-		return 'Plain answers on landscaping, hardscaping and snow plowing in Bridgeton and Cumberland County, NJ, from Vicente Jimenez and the Jimenez Scapez crew.';
+		return 'Plain answers on landscaping, hardscaping and snow plowing in Bridgeton and Cumberland County, NJ, from the Jimenez Scapez crew.';
 	}
 	if ( is_category() ) {
 		$term = get_queried_object();

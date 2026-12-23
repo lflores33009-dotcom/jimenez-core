@@ -34,7 +34,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'JIMENEZ_REPAIRS_LEVEL', '1.3.3' );
+define( 'JIMENEZ_REPAIRS_LEVEL', '1.3.5' );
 
 /**
  * Search title and description each page should have, and the text that marks the old wrong value.
@@ -45,12 +45,12 @@ function jimenez_repair_meta() {
 	return array(
 		'service-areas/pennsville/landscape-design' => array(
 			'Landscape Design in Pennsville, NJ | Jimenez Scapez',
-			'Landscape design in Pennsville, NJ. Vicente walks the property with you and draws the plan, then our crew builds it. You get a written price first.',
+			'Landscape design in Pennsville, NJ. We walk the property with you and draw the plan, then our crew builds it. You get a written price first.',
 			'Pittsgrove',
 		),
 		'service-areas/pittsgrove/landscape-design' => array(
 			'Landscape Design in Pittsgrove & Elmer, NJ | Jimenez Scapez',
-			'Vicente walks your yard in Pittsgrove and Elmer, NJ, draws a plan for the patio, planting and lighting, and our crew builds it. Written price, no obligation.',
+			'We walk your yard in Pittsgrove and Elmer, NJ, draw a plan for the patio, planting and lighting, and our crew builds it. Written price, no obligation.',
 			'We walks',
 		),
 	);
@@ -105,7 +105,8 @@ function jimenez_run_repairs( $force = false ) {
 		$changed[] = 'es: Spanish page created as a draft';
 	}
 
-	$changed = array_merge( $changed, jimenez_apply_area_pages(), jimenez_apply_link_fixes(), jimenez_fix_site_name(), jimenez_shorten_titles(), jimenez_apply_page_wording(), jimenez_apply_closings() );
+	// "We" goes first: the steps after it look for, and write, the "we" text.
+	$changed = array_merge( $changed, jimenez_apply_we_voice(), jimenez_apply_area_pages(), jimenez_apply_link_fixes(), jimenez_fix_site_name(), jimenez_shorten_titles(), jimenez_apply_page_wording(), jimenez_apply_closings() );
 
 	if ( $changed && class_exists( 'WPSEO_Sitemaps_Cache' ) && method_exists( 'WPSEO_Sitemaps_Cache', 'clear' ) ) {
 		WPSEO_Sitemaps_Cache::clear();

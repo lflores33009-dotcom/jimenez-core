@@ -280,7 +280,7 @@ add_shortcode( 'jimenez_projects', function () {
 	$active   = isset( $_GET['type'] ) ? sanitize_key( wp_unslash( $_GET['type'] ) ) : 'all'; // phpcs:ignore WordPress.Security.NonceVerification -- read-only filter.
 
 	if ( ! $projects ) {
-		$out = '<div class="jsp-empty-state"><p class="jsp-empty-state__title">New projects are on their way.</p><p>Vicente is photographing recent patios, walls and outdoor kitchens. Ask him for photos of jobs near you, or book a free site visit and see the work in person.</p></div>';
+		$out = '<div class="jsp-empty-state"><p class="jsp-empty-state__title">New projects are on their way.</p><p>We are photographing recent patios, walls and outdoor kitchens. Ask us for photos of jobs near you, or book a free site visit and see the work in person.</p></div>';
 		if ( current_user_can( 'edit_posts' ) ) {
 			$out .= '<p class="jsp-editor-hint"><a href="' . esc_url( admin_url( 'post-new.php?post_type=' . JIMENEZ_PROJECT ) ) . '">Add your first project</a> (only you see this link)</p>';
 		}
@@ -546,7 +546,7 @@ add_filter( 'render_block', function ( $html, $block ) {
 	if ( false === strpos( $html, 'js-confirm' ) || current_user_can( 'edit_pages' ) ) {
 		return $html;
 	}
-	$html = preg_replace( '#<span class="js-confirm">.*?</span>#s', '', $html );
+	$html = preg_replace( '#<(span|p) class="js-confirm">.*?</\1>#s', '', $html );
 	if ( 'core/paragraph' === $block['blockName'] && '' === trim( html_entity_decode( wp_strip_all_tags( $html ) ), " \t\n\r\0\x0B\xC2\xA0" ) ) {
 		return '';
 	}

@@ -78,9 +78,9 @@ function jimenez_form_text( $lang ) {
 			'photos'    => 'Fotos del jardín',
 			'up_to'     => '(hasta 3)',
 			'button'    => 'Pedir mi presupuesto gratis',
-			'next'      => '<strong>Qué sigue:</strong> Vicente le llama, normalmente el mismo día entre semana, para programar una visita gratis. Usted recibe un presupuesto por escrito. Sin compromiso.',
+			'next'      => '<strong>Qué sigue:</strong> Le llamamos, normalmente el mismo día entre semana, para programar una visita gratis. Usted recibe un presupuesto por escrito. Sin compromiso.',
 			'privacy'   => 'Privacidad',
-			'sent'      => '<strong>Gracias, recibimos su solicitud.</strong> Vicente le llamará, normalmente el mismo día entre semana. ¿Lo necesita antes? Llame al',
+			'sent'      => '<strong>Gracias, recibimos su solicitud.</strong> Le llamaremos, normalmente el mismo día entre semana. ¿Lo necesita antes? Llame al',
 			'failed'    => '<strong>No se pudo enviar.</strong>',
 			'check'     => 'Por favor revise:',
 			'retry'     => 'Por favor intente de nuevo.',
@@ -121,9 +121,9 @@ function jimenez_form_text( $lang ) {
 		'photos'    => 'Photos of the yard',
 		'up_to'     => '(up to 3)',
 		'button'    => 'Get my free estimate',
-		'next'      => '<strong>What happens next:</strong> Vicente calls you back, usually the same day on weekdays, to set up a free site visit. You get a written quote. No obligation.',
+		'next'      => '<strong>What happens next:</strong> We call you back, usually the same day on weekdays, to set up a free site visit. You get a written quote. No obligation.',
 		'privacy'   => 'Privacy',
-		'sent'      => '<strong>Thanks, we have your request.</strong> Vicente will call you back, usually the same day on weekdays. Need us sooner? Call',
+		'sent'      => '<strong>Thanks, we have your request.</strong> We will call you back, usually the same day on weekdays. Need us sooner? Call',
 		'failed'    => '<strong>That didn\'t go through.</strong>',
 		'check'     => 'Please check:',
 		'retry'     => 'Please try again.',
@@ -382,13 +382,13 @@ function jimenez_handle_estimate() {
 			wp_mail(
 				$lead['email'],
 				'Recibimos su solicitud - Jimenez Scapez',
-				sprintf( "Hola %s:\n\nGracias por escribirnos sobre %s. Vicente le llamará al %s, normalmente el mismo día entre semana (lunes a viernes, de 7am a 5pm).\n\nSi prefiere llamarnos: %s\n\nJimenez Scapez", $lead['name'], $what, $lead['phone'], $b['phone'] )
+				sprintf( "Hola %s:\n\nGracias por escribirnos sobre %s. Le llamaremos al %s, normalmente el mismo día entre semana (lunes a viernes, de 7am a 5pm).\n\nSi prefiere llamarnos: %s\n\nJimenez Scapez", $lead['name'], $what, $lead['phone'], $b['phone'] )
 			);
 		} else {
 			wp_mail(
 				$lead['email'],
 				'We got your request - Jimenez Scapez',
-				sprintf( "Hi %s,\n\nThanks for reaching out about %s. Vicente will call you at %s, usually the same day on weekdays (Monday to Friday, 7am to 5pm).\n\nIf you'd rather call us: %s\n\nJimenez Scapez\nHablamos español.", $lead['name'], strtolower( $service_name ), $lead['phone'], $b['phone'] )
+				sprintf( "Hi %s,\n\nThanks for reaching out about %s. We will call you at %s, usually the same day on weekdays (Monday to Friday, 7am to 5pm).\n\nIf you'd rather call us: %s\n\nJimenez Scapez\nHablamos español.", $lead['name'], strtolower( $service_name ), $lead['phone'], $b['phone'] )
 			);
 		}
 	}

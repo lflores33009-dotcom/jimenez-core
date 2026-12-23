@@ -78,9 +78,9 @@ function jimenez_area_page_content( $d ) {
 	$c .= "<!-- wp:heading {\"level\":1} -->\n<h1 class=\"wp-block-heading\">{$d['h1'][0]}<mark style=\"background-color:rgba(0, 0, 0, 0)\" class=\"has-inline-color js-gold-text\">{$d['h1'][1]}</mark>{$d['h1'][2]}</h1>\n<!-- /wp:heading -->\n\n";
 	$c .= jimenez_ap_p( $d['lede'], 'js-lede' );
 	$c .= "<!-- wp:buttons -->\n<div class=\"wp-block-buttons\"><!-- wp:button {\"className\":\"is-style-outline js-call\"} -->\n<div class=\"wp-block-button is-style-outline js-call\"><a class=\"wp-block-button__link wp-element-button\" href=\"tel:+18565758063\">Call 856-575-8063</a></div>\n<!-- /wp:button --></div>\n<!-- /wp:buttons -->\n\n";
-	$c .= "<!-- wp:html -->\n<div class=\"js-facts js-glass\"><div><strong>Over 5 years</strong><span>building yards in South Jersey</span></div><div><strong>Owner on every job</strong><span>Vicente is on site</span></div><div><strong>Hablamos español</strong><span>English and Spanish</span></div></div>\n<!-- /wp:html --></div>\n<!-- /wp:column -->\n\n";
+	$c .= "<!-- wp:html -->\n<div class=\"js-facts js-glass\"><div><strong>Over 5 years</strong><span>building yards in South Jersey</span></div><div><strong>Owner on every job</strong><span>On site while we build</span></div><div><strong>Hablamos español</strong><span>English and Spanish</span></div></div>\n<!-- /wp:html --></div>\n<!-- /wp:column -->\n\n";
 	$c .= "<!-- wp:column {\"verticalAlignment\":\"center\",\"width\":\"44%\"} -->\n<div class=\"wp-block-column is-vertically-aligned-center\" style=\"flex-basis:44%\"><!-- wp:group {\"anchor\":\"estimate\",\"className\":\"js-form-card js-glass is-light js-hero-form js-enter-photo\",\"layout\":{\"type\":\"default\"}} -->\n<div id=\"estimate\" class=\"wp-block-group js-form-card js-glass is-light js-hero-form js-enter-photo\"><!-- wp:heading {\"className\":\"is-small\"} -->\n<h2 class=\"wp-block-heading is-small\">Free site visit and written quote</h2>\n<!-- /wp:heading -->\n\n";
-	$c .= jimenez_ap_p( 'No obligation. Vicente usually calls back the same day on weekdays.', 'js-form-intro' );
+	$c .= jimenez_ap_p( 'No obligation. We usually call back the same day on weekdays.', 'js-form-intro' );
 	$c .= "<!-- wp:shortcode -->\n[jimenez_estimate_form{$form_service}]\n<!-- /wp:shortcode --></div>\n<!-- /wp:group --></div>\n<!-- /wp:column --></div>\n<!-- /wp:columns --></div>\n<!-- /wp:group -->\n\n";
 
 	// About the place (or the service), with a photo slot that fills itself from a matching project.
@@ -120,7 +120,7 @@ function jimenez_area_page_content( $d ) {
 	$c .= jimenez_ap_section( 'light', jimenez_ap_p( 'Questions', 'js-eyebrow' ) . jimenez_ap_h( $d['faq_h2'] ) . jimenez_ap_faq( $d['faq'] ) );
 
 	// Close.
-	$c .= jimenez_ap_section( 'dark', jimenez_ap_h( 'Ready to plan your yard?' ) . jimenez_ap_p( 'Call Vicente, or send the form and he’ll call you back.', 'js-lede' ) . "<!-- wp:buttons -->\n<div class=\"wp-block-buttons\"><!-- wp:button -->\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"#estimate\">Get my free estimate</a></div>\n<!-- /wp:button -->\n\n<!-- wp:button {\"className\":\"is-style-outline js-call\"} -->\n<div class=\"wp-block-button is-style-outline js-call\"><a class=\"wp-block-button__link wp-element-button\" href=\"tel:+18565758063\">Call 856-575-8063</a></div>\n<!-- /wp:button --></div>\n<!-- /wp:buttons -->" );
+	$c .= jimenez_ap_section( 'dark', jimenez_ap_h( 'Ready to plan your yard?' ) . jimenez_ap_p( 'Call us, or send the form and we’ll call you back.', 'js-lede' ) . "<!-- wp:buttons -->\n<div class=\"wp-block-buttons\"><!-- wp:button -->\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"#estimate\">Get my free estimate</a></div>\n<!-- /wp:button -->\n\n<!-- wp:button {\"className\":\"is-style-outline js-call\"} -->\n<div class=\"wp-block-button is-style-outline js-call\"><a class=\"wp-block-button__link wp-element-button\" href=\"tel:+18565758063\">Call 856-575-8063</a></div>\n<!-- /wp:button --></div>\n<!-- /wp:buttons -->" );
 
 	return $c;
 }
@@ -153,7 +153,7 @@ function jimenez_area_pages() {
 		'desc'          => 'Patio contractor for Gloucester County, NJ. Paver patios, outdoor living and pool decks from Mullica Hill to Washington Township. Free estimate.',
 		'eyebrow'       => 'Gloucester County, NJ',
 		'h1'            => array( 'Patio and landscaping contractor in ', 'Gloucester County', '' ),
-		'lede'          => 'Jimenez Scapez is a patio contractor and installer based in Bridgeton. We design and build paver patios, outdoor living spaces, pool decks and planting across Gloucester County, New Jersey. Owner Vicente Jimenez is on site for every job.',
+		'lede'          => 'Jimenez Scapez is a patio contractor and installer based in Bridgeton. We design and build paver patios, outdoor living spaces, pool decks and planting across Gloucester County, New Jersey. The owner is on site for every job.',
 		'about_eyebrow' => 'Local',
 		'about_h2'      => 'Gloucester County at a glance',
 		'about'         => array(
@@ -193,11 +193,11 @@ function jimenez_area_pages() {
 		'faq_h2'        => 'Gloucester County questions',
 		'faq'           => array(
 			array( 'Do you work in Gloucester County?', 'Yes. We’re based in Bridgeton and take patio, outdoor living, pool deck and landscape design jobs across Gloucester County, including Mullica Hill, Washington Township, Swedesboro, Woolwich, Glassboro, Pitman, Clayton and Williamstown.' ),
-			array( 'Who installs the patio?', 'Our crew does, with owner Vicente Jimenez on site. He is also the one who walks your yard and gives you the written quote, so you deal with one patio builder from the first visit to the last paver.' ),
+			array( 'Who installs the patio?', 'Our crew does, with the owner on site. We walk your yard, give you the written quote and build the patio, so you deal with one patio builder from the first visit to the last paver.' ),
 			array( 'Is the estimate free in Gloucester County too?', 'Yes. The site visit and written quote are free, with no obligation, wherever you are in the county.' ),
 			array( 'Do I need a permit for a paver patio in Gloucester County?', 'It depends on your town. Some ask for a zoning permit for a patio, and some count pavers toward lot coverage. Call your town’s zoning office before you build, and ask us at the site visit too.' ),
 			array( 'Who do I call before digging?', 'Call 811, New Jersey One Call, 3 to 10 business days before digging. It’s free, and New Jersey requires it for homeowners too.' ),
-			array( 'Who will I deal with?', 'Owner Vicente Jimenez. He’s on site for every job.' ),
+			array( 'Who will I deal with?', 'The owner, who is on site for every job.' ),
 			array( '¿Hablan español?', 'Sí. Our team works in English and Spanish.' ),
 		),
 	);
@@ -299,7 +299,7 @@ function jimenez_area_pages() {
 			array( 'Which Washington Township do you serve?', 'The one in Gloucester County, including Sewell and Turnersville addresses.' ),
 			array( 'Do I need a permit for a patio in Washington Township?', 'Ask the township’s zoning office at 523 Egg Harbor Road, Sewell, before you build. Rules depend on the size and placement of the patio, wall or fence.' ),
 			array( 'Is the estimate free?', 'Yes. The site visit and written quote are free, with no obligation.' ),
-			array( 'Who will I deal with?', 'Owner Vicente Jimenez. He’s on site for every job.' ),
+			array( 'Who will I deal with?', 'The owner, who is on site for every job.' ),
 			array( '¿Hablan español?', 'Sí. Our team works in English and Spanish.' ),
 		),
 	);
@@ -354,7 +354,7 @@ function jimenez_area_pages() {
 			array( 'Do you install fire pits in Swedesboro and Woolwich?', 'Yes. We build fire pits on their own or as part of a new patio, often with a seating wall.' ),
 			array( 'What do I need for a patio permit in Woolwich?', 'Ask the Woolwich zoning officer. The township code lets you draw the new patio by hand on your original property survey, so have the survey ready.' ),
 			array( 'Is the estimate free?', 'Yes. The site visit and written quote are free, with no obligation.' ),
-			array( 'Who will I deal with?', 'Owner Vicente Jimenez. He’s on site for every job.' ),
+			array( 'Who will I deal with?', 'The owner, who is on site for every job.' ),
 			array( '¿Hablan español?', 'Sí. Our team works in English and Spanish.' ),
 		),
 	);
@@ -414,10 +414,10 @@ function jimenez_area_pages() {
 		'title'         => 'Bridgeton',
 		'hub'           => array( 'Bridgeton', 'Cumberland County' ),
 		'seo_title'     => 'Paver Patios & Outdoor Living in Bridgeton, NJ | Jimenez Scapez',
-		'desc'          => 'Paver patios, planting, lawns and outdoor living in Bridgeton, NJ, our home base. Owner Vicente Jimenez is on site for every job. Free site visit and quote.',
+		'desc'          => 'Paver patios, planting, lawns and outdoor living in Bridgeton, NJ, our home base. The owner is on site for every job. Free site visit and quote.',
 		'eyebrow'       => 'Bridgeton, NJ',
 		'h1'            => array( 'Patios, planting and outdoor living in ', 'Bridgeton', '' ),
-		'lede'          => 'Bridgeton is our home base. Owner Vicente Jimenez designs and builds patios, planting beds, lawns and outdoor living spaces here, and he’s on site for every job.',
+		'lede'          => 'Bridgeton is our home base. We design and build patios, planting beds, lawns and outdoor living spaces here, and the owner is on site for every job.',
 		'about_eyebrow' => 'Local',
 		'about_h2'      => 'Our home town',
 		'about'         => array(

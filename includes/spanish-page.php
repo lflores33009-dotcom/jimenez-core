@@ -30,7 +30,7 @@ function jimenez_spanish_page_content() {
 		$services .= '<li><a href="/services/' . esc_attr( $slug ) . '/">' . esc_html( $label ) . '</a></li>';
 	}
 	$faq = array(
-		array( '¿Cobran por el presupuesto?', 'No. Vicente visita la propiedad y le da un presupuesto por escrito sin costo y sin compromiso.' ),
+		array( '¿Cobran por el presupuesto?', 'No. Visitamos la propiedad y le damos un presupuesto por escrito sin costo y sin compromiso.' ),
 		array( '¿Puedo hablar en español durante todo el proyecto?', 'Sí. Nuestro equipo trabaja en inglés y en español, desde la primera llamada hasta el último día de la obra.' ),
 		array( '¿Están asegurados?', 'Sí, Jimenez Scapez está asegurado.' ),
 		array( '¿Por qué no publican precios?', 'Porque cada jardín es diferente. El tamaño, los materiales y el acceso al terreno cambian el precio. Después de la visita gratis usted recibe un número real por escrito.' ),
@@ -45,7 +45,7 @@ function jimenez_spanish_page_content() {
 <div id="estimate" class="wp-block-group"><!-- wp:columns {"align":"wide"} -->
 <div class="wp-block-columns alignwide"><!-- wp:column {"width":"62%"} -->
 <div class="wp-block-column" style="flex-basis:62%"><!-- wp:paragraph {"className":"js-lede"} -->
-<p class="js-lede">Diseñamos y construimos patios, jardines, decks e iluminación exterior para casas en el sur de Nueva Jersey. Vicente Jimenez diseña su jardín y está en la obra mientras la construimos. Hablamos español.</p>
+<p class="js-lede">Diseñamos y construimos patios, jardines, decks e iluminación exterior para casas en el sur de Nueva Jersey. Diseñamos su jardín y el dueño está en la obra mientras la construimos. Hablamos español.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"className":"js-form-card js-glass is-light","layout":{"type":"default"}} -->
@@ -100,7 +100,7 @@ function jimenez_spanish_page_content() {
 <!-- /wp:heading -->
 
 <!-- wp:list {"ordered":true} -->
-<ol class="wp-block-list"><li><strong>Llame o mande el formulario.</strong> Le devolvemos la llamada el mismo día entre semana.</li><li><strong>Visita gratis.</strong> Vicente ve el terreno y escucha lo que usted quiere.</li><li><strong>Diseño y presupuesto por escrito.</strong> Sin compromiso.</li><li><strong>Construimos.</strong> Vicente está en la obra en cada proyecto.</li></ol>
+<ol class="wp-block-list"><li><strong>Llame o mande el formulario.</strong> Le devolvemos la llamada el mismo día entre semana.</li><li><strong>Visita gratis.</strong> Vemos el terreno y escuchamos lo que usted quiere.</li><li><strong>Diseño y presupuesto por escrito.</strong> Sin compromiso.</li><li><strong>Construimos.</strong> El dueño está en la obra en cada proyecto.</li></ol>
 <!-- /wp:list -->
 
 <!-- wp:heading -->
@@ -126,14 +126,14 @@ function jimenez_create_spanish_draft() {
 		'post_status'  => 'draft',
 		'post_name'    => 'es',
 		'post_title'   => 'Paisajismo y patios en Bridgeton, NJ',
-		'post_excerpt' => 'Diseño de jardines, patios de adoquín y decks en Bridgeton y el sur de Nueva Jersey. Vicente Jimenez está en cada obra. Visita y presupuesto por escrito gratis.',
+		'post_excerpt' => 'Diseño de jardines, patios de adoquín y decks en Bridgeton y el sur de Nueva Jersey. El dueño está en cada obra. Visita y presupuesto por escrito gratis.',
 		'post_content' => jimenez_spanish_page_content(),
 	) );
 	if ( ! $id || is_wp_error( $id ) ) {
 		return null;
 	}
 	update_post_meta( $id, '_yoast_wpseo_title', 'Paisajismo y Patios en Bridgeton, NJ | Jimenez Scapez' );
-	update_post_meta( $id, '_yoast_wpseo_metadesc', 'Diseño de jardines, patios de adoquín y decks en Bridgeton y el sur de Nueva Jersey. Vicente Jimenez está en cada obra. Presupuesto gratis por escrito.' );
+	update_post_meta( $id, '_yoast_wpseo_metadesc', 'Diseño de jardines, patios de adoquín y decks en Bridgeton y el sur de Nueva Jersey. El dueño está en cada obra. Presupuesto gratis por escrito.' );
 	update_post_meta( $id, '_jimenez_seo_title', 'Paisajismo y Patios en Bridgeton, NJ | Jimenez Scapez' );
 	return $id;
 }
