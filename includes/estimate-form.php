@@ -197,7 +197,6 @@ add_shortcode( 'jimenez_estimate_form', function ( $atts ) {
 		<input type="hidden" name="started" value="<?php echo esc_attr( time() ); ?>">
 		<input type="hidden" name="lang" value="<?php echo esc_attr( $lang ); ?>">
 		<input type="hidden" name="source" value="">
-		<?php wp_nonce_field( 'jimenez_estimate', 'jimenez_nonce', true, true ); ?>
 		<div class="js-hp" aria-hidden="true"><label for="<?php echo esc_attr( $id( 'website' ) ); ?>">Leave this empty</label><input id="<?php echo esc_attr( $id( 'website' ) ); ?>" type="text" name="website" tabindex="-1" autocomplete="off"></div>
 
 		<div class="js-field"><label for="<?php echo esc_attr( $id( 'name' ) ); ?>"><?php echo esc_html( $t['name'] ); ?></label><input id="<?php echo esc_attr( $id( 'name' ) ); ?>" name="name" type="text" autocomplete="name" required maxlength="100"<?php echo $bad( 'name' ); ?>></div>
@@ -227,6 +226,28 @@ add_shortcode( 'jimenez_estimate_form', function ( $atts ) {
 		<p class="js-form-note"><?php echo wp_kses_post( $t['next'] ); ?> <a href="<?php echo esc_url( home_url( '/privacy/' ) ); ?>"><?php echo esc_html( $t['privacy'] ); ?></a></p>
 		<?php echo jimenez_form_proof( $t, $lang ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside. ?>
 	</form>
+	<?php if ( 1 === $instance ) : ?>
+	<script>
+	/* If a send fails, put the visitor's answers back. Kept in this browser tab only, and cleared once a request goes through. */
+	( function () {
+		var key = 'js_estimate_draft', form = document.querySelector( '.js-form' ), state = ( /[?&]estimate=(sent|error)/.exec( location.search ) || [] )[ 1 ];
+		var names = [ 'name', 'phone', 'service', 'town', 'email', 'address', 'message' ];
+		try {
+			if ( 'sent' === state ) { sessionStorage.removeItem( key ); }
+			if ( 'error' === state ) {
+				var saved = JSON.parse( sessionStorage.getItem( key ) || '{}' );
+				names.forEach( function ( n ) { if ( saved[ n ] && form.elements[ n ] ) { form.elements[ n ].value = saved[ n ]; } } );
+				if ( saved.email || saved.address || saved.message ) { form.querySelector( 'details' ).open = true; }
+			}
+			form.addEventListener( 'submit', function () {
+				var now = {};
+				names.forEach( function ( n ) { if ( form.elements[ n ] ) { now[ n ] = form.elements[ n ].value; } } );
+				sessionStorage.setItem( key, JSON.stringify( now ) );
+			} );
+		} catch ( e ) { /* storage blocked: the form still works */ }
+	}() );
+	</script>
+	<?php endif; ?>
 	<?php
 	return ob_get_clean();
 } );
@@ -251,9 +272,8 @@ add_action( 'admin_post_jimenez_estimate', 'jimenez_handle_estimate' );
 function jimenez_handle_estimate() {
 	$b = jimenez_business();
 
-	if ( ! isset( $_POST['jimenez_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['jimenez_nonce'] ) ), 'jimenez_estimate' ) ) {
-		jimenez_form_return( 'error' );
-	}
+	// No expiring security code here on purpose. Saved copies of a page can be more than a day old, and an expired
+	// code turned real customers away. The form only creates a private lead, so the checks below are enough.
 	// Bots fill the hidden field or submit within seconds: pretend it worked, save nothing.
 	$started = isset( $_POST['started'] ) ? (int) $_POST['started'] : 0;
 	if ( ! empty( $_POST['website'] ) || ( time() - $started ) < 3 ) {

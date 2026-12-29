@@ -77,3 +77,8 @@ Heading, first paragraph, patio contractor section, decks card, two FAQs, search
 2. Commit and push to `main`. No tag is needed.
 
 Third-party library in `lib/plugin-update-checker`: Plugin Update Checker by Janis Elsts, MIT license.
+
+## 1.3.10
+
+- The estimate form no longer fails on pages saved for more than a day. The expiring code is gone; the hidden field and the 3-second check still stop simple bots.
+- If a send fails, the visitor's answers are put back (this browser tab only, cleared after a successful send).
