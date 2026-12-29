@@ -80,8 +80,8 @@ function jimenez_form_text( $lang ) {
 			'button'    => 'Pedir mi presupuesto gratis',
 			'next'      => '<strong>Qué sigue:</strong> Le llamamos, normalmente el mismo día entre semana, para programar una visita gratis. Usted recibe un presupuesto por escrito. Sin compromiso.',
 			'privacy'   => 'Privacidad',
-			'sent'      => '<strong>Gracias, recibimos su solicitud.</strong> Le llamaremos, normalmente el mismo día entre semana. ¿Lo necesita antes? Llame al',
-			'failed'    => '<strong>No se pudo enviar.</strong>',
+			'sent'      => '<strong>Gracias, recibimos su solicitud.</strong><br>Le llamaremos, normalmente el mismo día entre semana. ¿Lo necesita antes? Llame al',
+			'failed'    => '<strong>No se pudo enviar.</strong><br>',
 			'check'     => 'Por favor revise:',
 			'retry'     => 'Por favor intente de nuevo.',
 			'or_call'   => 'O llame al',
@@ -123,8 +123,8 @@ function jimenez_form_text( $lang ) {
 		'button'    => 'Get my free estimate',
 		'next'      => '<strong>What happens next:</strong> We call you back, usually the same day on weekdays, to set up a free site visit. You get a written quote. No obligation.',
 		'privacy'   => 'Privacy',
-		'sent'      => '<strong>Thanks, we have your request.</strong> We will call you back, usually the same day on weekdays. Need us sooner? Call',
-		'failed'    => '<strong>That didn\'t go through.</strong>',
+		'sent'      => '<strong>Thanks, we have your request.</strong><br>We will call you back, usually the same day on weekdays. Need us sooner? Call',
+		'failed'    => '<strong>That didn\'t go through.</strong><br>',
 		'check'     => 'Please check:',
 		'retry'     => 'Please try again.',
 		'or_call'   => 'Or call',
@@ -169,17 +169,18 @@ add_shortcode( 'jimenez_estimate_form', function ( $atts ) {
 	$b        = jimenez_business();
 	$status   = isset( $_GET['estimate'] ) ? sanitize_key( wp_unslash( $_GET['estimate'] ) ) : '';
 	$problems = isset( $_GET['missing'] ) ? array_map( 'sanitize_key', explode( ',', sanitize_text_field( wp_unslash( $_GET['missing'] ) ) ) ) : array();
-	$call     = sprintf( '<a class="js-call" href="tel:%1$s">%2$s</a>', esc_attr( $b['phone_e164'] ), esc_html( $b['phone'] ) );
+	$call     = sprintf( '<a class="js-call" href="tel:%1$s" style="white-space:nowrap">%2$s</a>', esc_attr( $b['phone_e164'] ), esc_html( $b['phone'] ) );
 
+	// The theme lays this box out as columns, so the whole message sits in one <span>.
 	ob_start();
 	if ( 'sent' === $status ) {
-		echo '<div class="js-form-status" role="status">' . wp_kses_post( $t['sent'] ) . ' ' . $call . '.</div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- $call is escaped above.
+		echo '<div class="js-form-status" role="status"><span>' . wp_kses_post( $t['sent'] ) . ' ' . $call . '.</span></div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- $call is escaped above.
 	} elseif ( 'error' === $status ) {
 		$names = array_filter( array_map( function ( $key ) use ( $t ) {
 			return isset( $t['fields'][ $key ] ) ? $t['fields'][ $key ] : '';
 		}, $problems ) );
 		$hint  = $names ? $t['check'] . ' ' . implode( ', ', $names ) . '.' : $t['retry'];
-		echo '<div class="js-form-status is-error" role="alert">' . wp_kses_post( $t['failed'] ) . ' ' . esc_html( $hint ) . ' ' . esc_html( $t['or_call'] ) . ' ' . $call . '.</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		echo '<div class="js-form-status is-error" role="alert"><span>' . wp_kses_post( $t['failed'] ) . ' ' . esc_html( $hint ) . ' ' . esc_html( $t['or_call'] ) . ' ' . $call . '.</span></div>'; // phpcs:ignore WordPress.Security.EscapeOutput
 	}
 	static $instance = 0;
 	$instance++;
