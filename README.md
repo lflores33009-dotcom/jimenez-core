@@ -82,3 +82,7 @@ Third-party library in `lib/plugin-update-checker`: Plugin Update Checker by Jan
 
 - The estimate form no longer fails on pages saved for more than a day. The expiring code is gone; the hidden field and the 3-second check still stop simple bots.
 - If a send fails, the visitor's answers are put back (this browser tab only, cleared after a successful send).
+
+## 1.3.11
+
+- Facebook link in the footer and on the contact page, and in the business data Google reads. Change it under Settings > Jimenez Scapez.
