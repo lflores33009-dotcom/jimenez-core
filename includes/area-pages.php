@@ -254,6 +254,55 @@ function jimenez_area_pages() {
 		),
 	);
 
+	$pages['service-areas/woodstown'] = array(
+		'parent'        => 'service-areas',
+		'title'         => 'Woodstown and Pilesgrove',
+		'hub'           => array( 'Woodstown', 'Salem County' ),
+		'seo_title'     => 'Deck Repair & Paver Patios in Woodstown, NJ | Jimenez Scapez',
+		'desc'          => 'Deck repair, composite decks and paver patios in Woodstown and Pilesgrove, Salem County, NJ. The owner is on every job. Free visit and written quote.',
+		'eyebrow'       => 'Woodstown and Pilesgrove, NJ',
+		'h1'            => array( 'Deck repair, patios and landscaping in ', 'Woodstown, NJ', '' ),
+		'lede'          => 'We repair and build decks, install paver patios and design yards in Woodstown and Pilesgrove Township, Salem County. We’re based in Bridgeton, and the owner is on site for every job.',
+		'about_eyebrow' => 'Local',
+		'about_h2'      => 'A small borough inside a farming township',
+		'about'         => array(
+			'Woodstown is a Salem County borough of 3,678 people (2020 census), and Pilesgrove Township surrounds it on every side. Homes in both can have a Woodstown address, but each town has its own zoning office.',
+			'In town, lots are smaller and older homes set the style, so a deck or patio has to fit the house and the lot lines. Out in Pilesgrove, properties are bigger and more rural, with more room for a patio, a fire pit or a long walkway.',
+		),
+		'photo'         => 'Photo: a project in Woodstown',
+		'work_eyebrow'  => 'What we build',
+		'work_h2'       => 'Decks, patios and yards in Woodstown and Pilesgrove',
+		'work'          => array(
+			array( 'Deck repair in Woodstown', 'We fix loose boards, worn sections, railings and stairs, and refinish older wood decks. We look at the frame first and tell you if the deck is worth repairing. See <a href="/services/decks/">how to tell if a deck needs repair or replacing</a>.' ),
+			array( 'New composite decks', 'When a deck is past repair, we build a new one with composite boards, which don’t need staining every couple of years the way wood does.' ),
+			array( 'Paver patios in Woodstown', 'Concrete pavers or natural stone on a compacted base with drainage. An old concrete slab can come out first. See <a href="/services/paver-patios/">how we build paver patios</a>.' ),
+			array( 'Landscape design and planting', 'A plan for the whole yard, drawn by the team that builds it, with planting beds, lawn, walkways and <a href="/services/landscape-lighting/">lighting</a>.' ),
+		),
+		'before_h2'     => 'Before you build in Woodstown or Pilesgrove',
+		'before'        => array(
+			'Know which town you are in. A Woodstown mailing address can be in the borough or in Pilesgrove Township, and you ask your own town about permits.',
+			'In the borough, the zoning office lists decks, patios and pavers among the projects that need zoning approval before work starts. It asks for a survey or site plan showing the change, so find your property survey early.',
+			'Repairing a deck? Replacing the posts, joists or stair supports needs a construction permit in the borough. Ask the construction office before that work starts.',
+			jimenez_ap_811(),
+		),
+		'near_eyebrow'  => 'Nearby',
+		'near_h2'       => 'Near Woodstown',
+		'near'          => array(
+			'Swedesboro and Woolwich' => '/service-areas/swedesboro/',
+			'Mullica Hill'            => '/service-areas/mullica-hill/',
+			'Bridgeton'               => '/service-areas/bridgeton/',
+		),
+		'cards_h2'      => 'What we do in Woodstown',
+		'faq_h2'        => 'Woodstown questions',
+		'faq'           => array(
+			array( 'Do you repair decks in Woodstown?', 'Yes. We repair boards, railings and stairs and refinish older decks in Woodstown and Pilesgrove Township. If the frame has rotted, we tell you and price a new deck.' ),
+			array( 'Do I need a permit for a deck or patio in Woodstown?', 'In the borough, plan on zoning approval first, since its zoning office lists decks, patios and pavers. A new deck usually needs a construction permit too. In Pilesgrove Township, call the township’s zoning officer.' ),
+			array( 'Is the estimate free?', 'Yes. The site visit and written quote are free, with no obligation.' ),
+			array( 'Who will I deal with?', 'The owner, who is on site for every job.' ),
+			array( '¿Hablan español?', 'Sí. Our team works in English and Spanish.' ),
+		),
+	);
+
 	$pages['service-areas/washington-township'] = array(
 		'parent'        => 'service-areas',
 		'title'         => 'Washington Township',

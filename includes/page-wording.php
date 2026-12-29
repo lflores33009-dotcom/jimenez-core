@@ -243,7 +243,35 @@ function jimenez_first_line_wording() {
 		. jimenez_ap_p( 'Not sure what you have? We look at it on a free visit and tell you which one it needs.' )
 		. $button( 'Get my deck looked at' );
 
-	return array(
+	// The patio page had 5 links from other pages, Hardscaping 24. These send patio readers to the patio page.
+	$patio = ' See <a href="/services/paver-patios/">how we build paver patios</a>.</p>';
+	$chip  = '<li><a href="/services/hardscaping/">Paver patios and hardscaping</a></li>';
+	$chips = "<li><a href=\"/services/paver-patios/\">Paver patios</a></li>\n<li><a href=\"/services/hardscaping/\">Hardscaping</a></li>";
+	$sets  = array();
+	foreach ( array( 'pool-decking', 'landscape-lighting', 'water-and-fire-features', 'sod-aeration-overseeding', 'sprinkler-installation', 'snow-removal', 'landscape-design', 'landscaping' ) as $slug ) {
+		$sets[ 'services/' . $slug ] = array( $chip => $chips );
+	}
+
+	return $sets + array(
+		'services/outdoor-living'  => array(
+			$chip => $chips,
+			'Pavers or stone sized for the furniture. See <a href="/services/hardscaping/">hardscaping</a>.' => 'Pavers or stone sized for the furniture. See <a href="/services/paver-patios/">paver patios</a>.',
+		),
+		'services/hardscaping'     => array(
+			$mark . 'Paver patios</mark> and hardscaping in Bridgeton and South Jersey</h1>' => $mark . 'Hardscaping contractor</mark> in Bridgeton and South Jersey</h1>',
+		),
+		'services/retaining-walls' => array(
+			'matched to your <a href="/services/hardscaping/">patio and walkways</a>.' => 'matched to your <a href="/services/paver-patios/">paver patio</a> and walkways.',
+		),
+		'service-areas/washington-township' => array(
+			'or a new patio laid where there was only lawn.</p>' => 'or a new patio laid where there was only lawn.' . $patio,
+		),
+		'service-areas/mullica-hill' => array(
+			'and we build walkways and steps to match.</p>' => 'and we build walkways and steps to match.' . $patio,
+		),
+		'service-areas/vineland'   => array(
+			'plus walkways, steps and <a href="/services/paver-driveways/">paver driveways</a>.</p>' => 'plus walkways, steps and <a href="/services/paver-driveways/">paver driveways</a>.' . $patio,
+		),
 		'services/paver-patios'    => array(
 			$mark . 'Paver patio</mark> installation in South Jersey</h1>' => $mark . 'Patio contractor</mark> and paver patio installers in South Jersey</h1>',
 			'We’re a patio contractor based in Bridgeton. We design and build paver patios in Bridgeton, Vineland, Gloucester County and across South Jersey. The owner is on site for every job.' => 'Looking for a patio contractor near you? We’re patio builders based in Bridgeton. We handle paver patio installation in Bridgeton, Vineland, Gloucester County and across South Jersey. The owner is on site for every job, and the visit and written quote are free.',
@@ -252,11 +280,15 @@ function jimenez_first_line_wording() {
 		'service-areas/swedesboro' => array(
 			'Outdoor living and paver patios in ' . $mark . 'Swedesboro and Woolwich</mark></h1>' => 'Outdoor living and paver patios in ' . $mark . 'Woolwich and Swedesboro, NJ</mark></h1>',
 			'Jimenez Scapez designs and builds outdoor living spaces in Swedesboro and Woolwich Township, Gloucester County: paver patios, outdoor kitchens, pergolas, fire pits and pool decks.' => 'We’re an outdoor living company serving Woolwich and Swedesboro. We offer outdoor living design and installation, including outdoor kitchens, fire pits, pergolas, pool decks and paver patios.',
+			'">Outdoor living in Swedesboro and Woolwich</h3>' => '">Outdoor kitchens and pergolas in Woolwich and Swedesboro</h3>',
+			'A builder’s small patio can be enlarged or replaced.</p>' => 'A builder’s small patio can be enlarged or replaced.' . $patio,
 		),
 		'services/decks'           => array(
 			$mark . 'Composite decks</mark>, deck repair and railings in South Jersey</h1>' => $mark . 'Deck repair</mark>, restoration and composite decks in South Jersey</h1>',
-			'We build new composite decks and repair or refinish older ones. We also add or replace railings and stairs. We work on homes in Bridgeton and South Jersey.' => 'We handle deck repair and deck restoration in Woodstown, Woolwich, Bridgeton and across South Jersey. We also build new composite decks and replace railings and stairs.',
+			'We build new composite decks and repair or refinish older ones. We also add or replace railings and stairs. We work on homes in Bridgeton and South Jersey.' => 'We handle deck repair and deck restoration in Swedesboro, Woolwich, Woodstown, Bridgeton and across South Jersey. We also build new composite decks and replace railings and stairs.',
 			$material => $repair . $material,
+			'<a href="/service-areas/mullica-hill/">Mullica Hill</a> and Woodstown.' => '<a href="/service-areas/mullica-hill/">Mullica Hill</a> and <a href="/service-areas/woodstown/">Woodstown</a>.',
+			$chip => $chips,
 			'>Transform your backyard with a composite deck</h2>' => '>Get your deck repaired or start a new one</h2>',
 			'>Start my new deck</a>' => '>Get my deck quote</a>',
 		),

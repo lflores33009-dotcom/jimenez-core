@@ -177,12 +177,24 @@ add_action( 'template_redirect', function () {                    // /2026/12/09
 /* ---------- 5. Blog page and category pages: title, description, list schema ---------- */
 
 add_filter( 'wpseo_title', function ( $title ) {                  // The posts page came out as "Blog - jimenezscapez" (too short).
-	return is_home() && ! is_front_page() ? 'Blog: Landscaping, Hardscaping and Snow Removal in South Jersey | Jimenez Scapez' : $title;
+	if ( is_home() && ! is_front_page() ) {
+		return 'Landscaping, Patio & Snow Removal Tips | Jimenez Scapez';
+	}
+	if ( is_singular( 'post' ) && mb_strlen( html_entity_decode( (string) $title, ENT_QUOTES, 'UTF-8' ) ) > 60 ) { // Google cuts long titles: keep the topic, drop the name.
+		return preg_replace( '/\s+[-|–]\s+' . preg_quote( jimenez_business()['name'], '/' ) . '$/u', '', (string) $title );
+	}
+	return $title;
 }, 20 );
 
 add_filter( 'wpseo_metadesc', function ( $desc ) {
 	if ( $desc ) {
 		return $desc;
+	}
+	if ( is_singular( 'post' ) ) {                              // Posts and projects without their own description use their excerpt.
+		return has_excerpt() ? jimenez_page_description() : $desc;
+	}
+	if ( defined( 'JIMENEZ_PROJECT' ) && is_singular( JIMENEZ_PROJECT ) && has_excerpt() ) {
+		return trim( get_the_excerpt() ) . ' Built by Jimenez Scapez in South Jersey. Free site visit and quote.';
 	}
 	if ( is_home() && ! is_front_page() ) {
 		return 'Plain answers on landscaping, hardscaping and snow plowing in Bridgeton and Cumberland County, NJ, from the Jimenez Scapez crew.';

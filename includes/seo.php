@@ -206,7 +206,7 @@ add_action( 'wp_head', function () {
 	if ( is_singular() ) {
 		$post = get_queried_object();
 
-		if ( ! is_front_page() ) {
+		if ( ! is_front_page() && ! defined( 'WPSEO_VERSION' ) ) { // Yoast prints the same breadcrumb itself.
 			$items = array();
 			foreach ( jimenez_breadcrumb_trail() as $i => $crumb ) {
 				$items[] = array( '@type' => 'ListItem', 'position' => $i + 1, 'name' => $crumb[0], 'item' => $crumb[1] );

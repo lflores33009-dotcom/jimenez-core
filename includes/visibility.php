@@ -154,7 +154,8 @@ function jimenez_page_hidden( $post_id ) {
 
 /*
  * A town x service page that is still waiting for its first project says little that the town page doesn't.
- * Visitors go to the town page until then. 302, because the page comes back when a project is published.
+ * Visitors go to the town page until then. 301, so Google hands the old page's ranking to the town page;
+ * it does not do that for a 302. A page that comes back later answers normally and gets indexed again.
  * Editors still see it.
  */
 add_action( 'template_redirect', function () {
@@ -164,7 +165,7 @@ add_action( 'template_redirect', function () {
 	$id     = get_queried_object_id();
 	$parent = (int) wp_get_post_parent_id( $id );
 	if ( $parent && 'publish' === get_post_status( $parent ) && jimenez_page_is_gated( $id ) ) {
-		wp_safe_redirect( get_permalink( $parent ), 302 );
+		wp_safe_redirect( get_permalink( $parent ), 301 );
 		exit;
 	}
 } );

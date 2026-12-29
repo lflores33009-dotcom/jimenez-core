@@ -30,6 +30,8 @@
  * 1.3.12 (page-wording.php)
  * - Paver patios, Swedesboro and Woolwich, and Decks open with the words people search for. Paver patios
  *   gets a section on comparing contractors, Decks one on repair or replacement.
+ * - Woodstown and Pilesgrove gets a finished page (area-pages.php) and opens to search.
+ * - Other pages link to Paver patios, and Hardscaping no longer has the same headline.
  *
  * @package jimenez-core
  */

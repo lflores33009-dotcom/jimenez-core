@@ -376,7 +376,7 @@ add_shortcode( 'jimenez_project_meta', function () {
 	}
 	$out = '<ul class="jsp-facts">';
 	foreach ( $facts as $fact ) {
-		$out .= '<li>' . esc_html( $fact ) . '</li>';
+		$out .= '<li>' . ( 'Paver patios' === $fact ? '<a href="' . esc_url( home_url( '/services/paver-patios/' ) ) . '" style="color:inherit">Paver patios</a>' : esc_html( $fact ) ) . '</li>';
 	}
 	return $out . '</ul>';
 } );
