@@ -85,4 +85,5 @@ Third-party library in `lib/plugin-update-checker`: Plugin Update Checker by Jan
 
 ## 1.3.11
 
-- Facebook link in the footer and on the contact page, and in the business data Google reads. Change it under Settings > Jimenez Scapez.
+- Google and Facebook links in the footer and on the contact page, and in the business data Google reads. Change them under Settings > Jimenez Scapez.
+- The Google review link is filled in, so /review and /resena go straight to it.

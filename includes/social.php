@@ -1,7 +1,7 @@
 <?php
 /**
- * A visible Facebook link wherever the phone and email are listed together (footer and contact page).
- * Uses the Facebook address in Settings > Jimenez Scapez, or the built-in one.
+ * Visible Google and Facebook links wherever the phone and email are listed together (footer and contact page).
+ * Uses the addresses in Settings > Jimenez Scapez, or the built-in ones.
  *
  * @package jimenez-core
  */
@@ -15,11 +15,17 @@ add_filter( 'render_block_core/paragraph', function ( $html ) {
 		return $html;
 	}
 	$b     = jimenez_business();
-	$links = preg_grep( '#^https://(www\.|m\.)?facebook\.com/#i', (array) $b['same_as'] );
+	$links = '';
+	if ( ! empty( $b['profile_url'] ) ) {
+		$links .= sprintf( '<br><a class="js-google" href="%s" target="_blank" rel="noopener">Google</a>', esc_url( $b['profile_url'] ) );
+	}
+	$facebook = preg_grep( '#^https://(www\.|m\.)?facebook\.com/#i', (array) $b['same_as'] );
+	if ( $facebook ) {
+		// The owner's saved link comes after the built-in one, so take the last.
+		$links .= sprintf( '<br><a class="js-facebook" href="%s" target="_blank" rel="noopener">Facebook</a>', esc_url( end( $facebook ) ) );
+	}
 	if ( ! $links ) {
 		return $html;
 	}
-	// The owner's saved link comes after the built-in one, so take the last.
-	$link = sprintf( '<br><a class="js-facebook" href="%s" target="_blank" rel="noopener">Facebook</a>', esc_url( end( $links ) ) );
-	return preg_replace( '#</p>(?!.*</p>)#s', $link . '</p>', $html, 1 );
+	return preg_replace( '#</p>(?!.*</p>)#s', $links . '</p>', $html, 1 );
 } );

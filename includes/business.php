@@ -21,9 +21,9 @@ function jimenez_business() {
 		'phone'     => '856-575-8063',
 		'phone_e164'=> '+18565758063',
 		'email'     => 'jimenzlandscape21@gmail.com',
-		'profile_url' => '', // Google Business Profile link (the Google Maps page for the business). Adds hasMap to the schema once filled in.
+		'profile_url' => 'https://share.google/1bf9IwUczdjwJPAh5', // Google Business Profile link (the Google Maps page for the business). Adds hasMap to the schema once filled in.
 		'same_as'   => array( 'https://www.facebook.com/share/18pxGM9rPw/' ), // Other pages that are this business: Facebook, Instagram, Nextdoor, BBB. Adds sameAs to the schema.
-		'review_url' => '', // Google "write a review" link. Then jimenezscapez.com/review (or /resena) goes straight to it.
+		'review_url' => 'https://g.page/r/CRPj3YZ29f0LEBM/review', // Google "write a review" link. Then jimenezscapez.com/review (or /resena) goes straight to it.
 		// Real customer reviews, copied word for word with the customer's OK. Shown under the estimate form.
 		// Example: array( 'text' => 'Vicente rebuilt our patio...', 'name' => 'Maria G.', 'town' => 'Vineland' ).
 		'reviews'   => array(),
