@@ -190,6 +190,79 @@ function jimenez_link_wording() {
 	);
 }
 
+/**
+ * 1.3.12: first lines that match what people search for (Search Console, Nov 22 to Dec 27, 2026) on the
+ * three pages Google shows for them, plus one section each that answers the question behind the search.
+ * Runs last, so it works from the text the earlier sets leave behind.
+ *
+ * @return array Same shape as jimenez_page_wording().
+ */
+function jimenez_first_line_wording() {
+	$mark    = '<mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color js-gold-text">';
+	$open    = function ( $tone, $extra = '' ) {
+		return "<!-- wp:group {\"align\":\"full\",\"className\":\"js-section {$tone}{$extra}\",\"layout\":{\"type\":\"constrained\"}} -->\n<div class=\"wp-block-group alignfull js-section {$tone}{$extra}\">";
+	};
+	$eyebrow = function ( $text ) {
+		return "<!-- wp:paragraph {\"className\":\"js-eyebrow\"} -->\n<p class=\"js-eyebrow\">{$text}</p>";
+	};
+	$checks  = function ( $items ) {
+		$out = "<!-- wp:html -->\n<ul class=\"js-checks\">\n";
+		foreach ( $items as $item ) {
+			$out .= "<li><strong>{$item[0]}</strong><span>{$item[1]}</span></li>\n";
+		}
+		return $out . "</ul>\n<!-- /wp:html -->\n\n";
+	};
+	$button  = function ( $text ) {
+		return "<!-- wp:buttons -->\n<div class=\"wp-block-buttons\"><!-- wp:button -->\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"#estimate\">{$text}</a></div>\n<!-- /wp:button --></div>\n<!-- /wp:buttons --></div>\n<!-- /wp:group -->\n\n";
+	};
+	$end     = "\n<!-- /wp:paragraph -->\n\n";
+
+	$where    = $open( 'is-stone', ' js-text' ) . $eyebrow( 'Where we build' );
+	$compare  = $open( 'is-dark' ) . $eyebrow( 'Choosing a contractor' ) . $end
+		. jimenez_ap_h( 'How to compare patio contractors near you' )
+		. jimenez_ap_p( 'Two quotes for the same patio can cover very different work. Ask each contractor these questions before you pick one:' )
+		. $checks( array(
+			array( 'What goes under the pavers?', 'Ask about the gravel base and how it gets compacted. The base is what keeps a patio flat.' ),
+			array( 'Where will the rain go?', 'Water should run away from the house, and never sit under the patio.' ),
+			array( 'What does the price include?', 'Get it in writing, with any old patio removal and cleanup listed.' ),
+			array( 'Who will be on site?', 'On our jobs, the owner is there while we build.' ),
+			array( 'Can I see finished work?', 'Ask for photos of real jobs. Ours are on our <a href="/projects/">projects page</a>.' ),
+		) )
+		. $button( 'Get my patio quote' );
+	$material = $open( 'is-dark' ) . "<!-- wp:columns {\"verticalAlignment\":\"center\",\"align\":\"wide\"} -->\n<div class=\"wp-block-columns alignwide are-vertically-aligned-center\"><!-- wp:column {\"width\":\"52%\"} -->\n<div class=\"wp-block-column\" style=\"flex-basis:52%\">" . $eyebrow( 'Materials' );
+	$repair   = $open( 'is-stone' ) . $eyebrow( 'Deck repair' ) . $end
+		. jimenez_ap_h( 'Should you repair or replace your deck?' )
+		. jimenez_ap_p( 'It mostly comes down to the frame, the posts and beams you see from underneath. Here is what to look for:' )
+		. $checks( array(
+			array( 'Loose, cracked or worn boards', 'Usually a repair, as long as the frame under them is solid.' ),
+			array( 'A railing or stairs that move', 'Often a repair. Keep people off until it is fixed.' ),
+			array( 'Gray or faded wood', 'Refinishing can be enough if the boards are still sound.' ),
+			array( 'Soft wood in the posts or beams', 'Press a screwdriver into it. If it sinks in, the wood is rotting and the deck may need to be rebuilt.' ),
+			array( 'A gap where the deck meets the house', 'Stay off the deck and have it looked at first.' ),
+		) )
+		. jimenez_ap_p( 'Not sure what you have? We look at it on a free visit and tell you which one it needs.' )
+		. $button( 'Get my deck looked at' );
+
+	return array(
+		'services/paver-patios'    => array(
+			$mark . 'Paver patio</mark> installation in South Jersey</h1>' => $mark . 'Patio contractor</mark> and paver patio installers in South Jersey</h1>',
+			'We’re a patio contractor based in Bridgeton. We design and build paver patios in Bridgeton, Vineland, Gloucester County and across South Jersey. The owner is on site for every job.' => 'Looking for a patio contractor near you? We’re patio builders based in Bridgeton. We handle paver patio installation in Bridgeton, Vineland, Gloucester County and across South Jersey. The owner is on site for every job, and the visit and written quote are free.',
+			$where => $compare . $where,
+		),
+		'service-areas/swedesboro' => array(
+			'Outdoor living and paver patios in ' . $mark . 'Swedesboro and Woolwich</mark></h1>' => 'Outdoor living and paver patios in ' . $mark . 'Woolwich and Swedesboro, NJ</mark></h1>',
+			'Jimenez Scapez designs and builds outdoor living spaces in Swedesboro and Woolwich Township, Gloucester County: paver patios, outdoor kitchens, pergolas, fire pits and pool decks.' => 'We’re an outdoor living company serving Woolwich and Swedesboro. We offer outdoor living design and installation, including outdoor kitchens, fire pits, pergolas, pool decks and paver patios.',
+		),
+		'services/decks'           => array(
+			$mark . 'Composite decks</mark>, deck repair and railings in South Jersey</h1>' => $mark . 'Deck repair</mark>, restoration and composite decks in South Jersey</h1>',
+			'We build new composite decks and repair or refinish older ones. We also add or replace railings and stairs. We work on homes in Bridgeton and South Jersey.' => 'We handle deck repair and deck restoration in Woodstown, Woolwich, Bridgeton and across South Jersey. We also build new composite decks and replace railings and stairs.',
+			$material => $repair . $material,
+			'>Transform your backyard with a composite deck</h2>' => '>Get your deck repaired or start a new one</h2>',
+			'>Start my new deck</a>' => '>Get my deck quote</a>',
+		),
+	);
+}
+
 /** Home search title and description. Only the known old text is replaced. */
 function jimenez_home_search_text() {
 	$page = get_post( (int) get_option( 'page_on_front' ) );
@@ -248,7 +321,7 @@ function jimenez_apply_page_wording() {
 	$changed = array();
 	// Saving a page again would strip its SVG icons, so filters stay off until every save is done.
 	kses_remove_filters();
-	foreach ( array( jimenez_home_region_wording(), jimenez_page_wording(), jimenez_search_wording(), jimenez_home_wording(), jimenez_link_wording() ) as $set ) {
+	foreach ( array( jimenez_home_region_wording(), jimenez_page_wording(), jimenez_search_wording(), jimenez_home_wording(), jimenez_link_wording(), jimenez_first_line_wording() ) as $set ) {
 		foreach ( $set as $path => $pairs ) {
 			$page = '' === $path ? get_post( (int) get_option( 'page_on_front' ) ) : get_page_by_path( $path );
 			if ( ! $page || 'page' !== $page->post_type ) {

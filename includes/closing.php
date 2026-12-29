@@ -34,7 +34,7 @@ function jimenez_closing_words( $path, $title ) {
 		'services/paver-driveways'          => array( 'Come home to a new paver driveway', "We come to see the driveway and give you the price in writing. {$free}", 'Upgrade my driveway' ),
 		'services/outdoor-living'           => array( 'See what your backyard could look like with an outdoor kitchen', "We walk the yard with you and plan the kitchen, seating and lighting as one space. You get the price in writing. {$free}", 'Transform my backyard' ),
 		'services/pool-decking'             => array( 'Transform your backyard with a new pool deck', "We come to see the pool and give you the price in writing. {$free}", 'Transform my pool area' ),
-		'services/decks'                    => array( 'Transform your backyard with a composite deck', $walk, 'Start my new deck' ),
+		'services/decks'                    => array( 'Get your deck repaired or start a new one', $walk, 'Get my deck quote' ),
 		'services/landscape-design'         => array( 'See what your yard could look like with a landscape design', $plan, 'See what my yard could be' ),
 		'services/landscaping'              => array( 'Transform your yard with new landscaping', $walk, 'Transform my yard' ),
 		'services/landscape-lighting'       => array( 'See your home after dark with landscape lighting', "We walk the yard with you, talk through where the lights go, and give you the price in writing. {$free}", 'Light up my yard' ),

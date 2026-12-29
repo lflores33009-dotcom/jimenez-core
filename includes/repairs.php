@@ -27,6 +27,10 @@
  * - Home, Hardscaping, Fire features and the Cost guide link to Retaining walls, Paver driveways,
  *   Gloucester County and Swedesboro. Each change only runs where the old text is still there.
  *
+ * 1.3.12 (page-wording.php)
+ * - Paver patios, Swedesboro and Woolwich, and Decks open with the words people search for. Paver patios
+ *   gets a section on comparing contractors, Decks one on repair or replacement.
+ *
  * @package jimenez-core
  */
 
@@ -34,7 +38,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'JIMENEZ_REPAIRS_LEVEL', '1.3.8' );
+define( 'JIMENEZ_REPAIRS_LEVEL', '1.3.12' );
 
 /**
  * Search title and description each page should have, and the text that marks the old wrong value.
@@ -158,6 +162,7 @@ function jimenez_short_titles() {
 		'service-areas/swedesboro'          => array( array( 'Paver Patios & Landscaping in Swedesboro & Woolwich, NJ | Jimenez Scapez', 'Paver Patios in Swedesboro & Woolwich, NJ | Jimenez Scapez' ), 'Outdoor Living & Patios in Woolwich & Swedesboro, NJ' ),
 		'service-areas/washington-township' => array( 'Paver Patios & Landscaping in Washington Township, NJ | Jimenez Scapez', 'Paver Patios, Washington Township NJ | Jimenez Scapez' ),
 		'service-areas/gloucester-county'   => array( array( 'Landscaping & Paver Patios in Gloucester County, NJ | Jimenez Scapez', 'Paver Patios in Gloucester County, NJ | Jimenez Scapez', 'Patio Contractor in Gloucester County, NJ | Jimenez Scapez' ), 'Patio Contractor & Installer in Gloucester County, NJ' ),
+		'services/paver-patios'             => array( 'Paver Patio Installers in South Jersey | Jimenez Scapez', 'Patio Contractor & Paver Patio Installers, South Jersey' ),
 		'services/decks'                    => array( 'Composite Deck Builder in South Jersey | Jimenez Scapez', 'Deck Repair & Composite Deck Builder in South Jersey' ),
 		'services/sprinkler-installation'   => array( 'Sprinkler & Irrigation Installation, South Jersey | Jimenez Scapez', 'Sprinkler Installation, South Jersey | Jimenez Scapez' ),
 	);
