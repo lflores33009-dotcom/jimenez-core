@@ -26,10 +26,7 @@ function jimenez_business() {
 		'review_url' => 'https://g.page/r/CRPj3YZ29f0LEBM/review', // Google "write a review" link. Then jimenezscapez.com/review (or /resena) goes straight to it.
 		// Real customer reviews, copied word for word with the customer's OK. Shown under the estimate form.
 		// Example: array( 'text' => 'Vicente rebuilt our patio...', 'name' => 'Maria G.', 'town' => 'Vineland' ).
-		'reviews'   => array(
-			// Sentences copied word for word from the Google review.
-			array( 'text' => 'The quality of work exceeded my expectations, and the price was fair for the overall job. Excellent clean up skills too.', 'name' => 'Rick Royer', 'town' => '' ),
-		),
+		'reviews'   => array(),
 		'hic'       => '', // NJ Home Improvement Contractor number. Shows in the footer once filled in.
 		'lead_to'   => 'jimenzlandscape21@gmail.com',
 		'locality'  => 'Bridgeton',
